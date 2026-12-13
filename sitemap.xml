@@ -25,23 +25,23 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://prosodic.net/projects/gravity-sim/dist/</loc>
+    <loc>https://prosodic.net/gravity-sim/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://prosodic.net/projects/letter-tree-puzzles/</loc>
+    <loc>https://prosodic.net/letter-tree-puzzles/</loc>
     <lastmod>2025-10-14</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://prosodic.net/projects/langsim/</loc>
+    <loc>https://prosodic.net/langsim/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://prosodic.net/projects/chesstest/</loc>
+    <loc>https://prosodic.net/chesstest/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>

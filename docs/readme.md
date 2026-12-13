@@ -5,7 +5,7 @@ Plain HTML, CSS and JavaScript, served by GitHub Pages straight from this repo.
 - `index.html` is the whole main site. The hello, PROJECTS, BLOG and CV are sections of that one file. The home page (ME) shows the hello, the projects and the blog list one under the other; PROJECTS, BLOG and CV each show their own section alone. `script.js` does the switching.
 - `style.css` is the look of everything: the grid background, the name banner across the top, the cut-corner panels, and the side column. `print.css` makes printing the page give you just the CV.
 - `tree.js` is the prosodic tree that grows in the tall panel in the side column.
-- `projects/` holds the projects, each one its own separate little site.
+- `projects/` holds the AI-AAC page and redirects from older project addresses. The other projects each have their own repo (`treditor`, `langsim`, `chesstest`, `gravity-sim`, `letter-tree-puzzles`), which GitHub Pages serves at `prosodic.net/<repo>/`.
 - `posts/src/` holds blog posts as markdown.
 
 ## Writing a blog post
@@ -23,5 +23,5 @@ Plain HTML, CSS and JavaScript, served by GitHub Pages straight from this repo.
 - Edit the sidebar in `index.html`. The builder copies it into each post and adjusts links. The article masthead has a separate template in `build.js`.
 - In the intro panel, abbreviations go in `<abbr>` and each one needs a matching entry in the key underneath (`<p class="key">`).
 - Run `npm run build` after changing `style.css`, `print.css`, `script.js` or `tree.js`. Their version strings are computed from the file contents.
-- The gravity simulator has its own build. Run `npm run build` in `projects/gravity-sim/` after changing its source. GitHub Pages serves the files in `dist/`.
+- Any repo of yours with Pages turned on takes the matching address on prosodic.net, so don't add a top-level folder here with the same name as one of them.
 - `.nojekyll` has to stay, otherwise GitHub Pages turns the markdown files into extra broken copies of the posts.
