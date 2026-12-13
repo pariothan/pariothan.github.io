@@ -443,6 +443,16 @@ body[data-view] .view {
   margin-bottom: 0;
 }
 
+/* A project's posted and updated dates sit above its title, like a post's date. */
+.project-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2ch;
+  margin: 0 0 10px;
+  font: 0.82rem var(--font-mono);
+  color: var(--dim);
+}
+
 /* Catalog labels sit under the title, quieter than a link. */
 .tags {
   display: flex;

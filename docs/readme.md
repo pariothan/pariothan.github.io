@@ -22,6 +22,7 @@ Plain HTML, CSS and JavaScript, served by GitHub Pages straight from this repo.
 
 - Edit the sidebar in `index.html`. The builder copies it into each post and adjusts links. The article masthead has a separate template in `build.js`.
 - In the intro panel, abbreviations go in `<abbr>` and each one needs a matching entry in the key underneath (`<p class="key">`).
+- Each project in `index.html` has its posted and updated dates written by hand in `<p class="project-dates">` above its title. When a change to a project goes live, set its Updated date (both the `datetime` value and the text).
 - Run `npm run build` after changing `style.css`, `print.css`, `script.js` or `tree.js`. Their version strings are computed from the file contents.
 - Any repo of yours with Pages turned on takes the matching address on prosodic.net, so don't add a top-level folder here with the same name as one of them.
 - `.nojekyll` has to stay, otherwise GitHub Pages turns the markdown files into extra broken copies of the posts.
