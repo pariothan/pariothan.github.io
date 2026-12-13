@@ -2,12 +2,20 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Philosophiæ Naturalis Principia Mathematica</title>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module">
+      // Vite provides import.meta.env. On GitHub Pages only the built app can run.
+      if (import.meta.env) {
+        import('./src/main.tsx');
+      } else {
+        location.replace('./dist/' + location.search + location.hash);
+      }
+    </script>
+    <noscript>The gravity simulation requires JavaScript.</noscript>
   </body>
 </html>

@@ -12,7 +12,7 @@
     height: 0,
     opacity: 1,
     fontSize: 16
-  }));
+  })).filter(v => v.ctx);
   if (views.length === 0) return;
 
   // The view being drawn right now
@@ -129,7 +129,7 @@
   let fadeMinY = 0, fadeMaxY = 0;
 
   // People who've asked their computer for less motion get the finished tree, no animation
-  const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // The loop goes to sleep once the tree is finished, and wakes up for a rebuild or resize
   let running = false;
@@ -323,11 +323,12 @@
   // Line between two screen points, leaving a gap around the labels at each end.
   // With progress < 1 only the first part of the line gets drawn.
   function drawLink(from, to, opacity, progress = 1) {
-    const gap = view.fontSize * 1.25;
     const dx = to.x - from.x;
     const dy = to.y - from.y;
     const dist = Math.sqrt(dx * dx + dy * dy);
-    if (dist <= gap * 2) return;
+    // Short screens still need a visible line between adjacent levels.
+    if (dist < view.fontSize * 1.4) return;
+    const gap = Math.min(view.fontSize * 0.9, dist * 0.32);
 
     const startX = from.x + (dx / dist) * gap;
     const startY = from.y + (dy / dist) * gap;
@@ -348,7 +349,7 @@
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.strokeStyle = LINE_COLOR;
-    ctx.lineWidth = view.fontSize > 20 ? 2.5 : 2;
+    ctx.lineWidth = view.fontSize > 20 ? 2 : 1.35;
 
     fadeMinY = Math.min(...allNodes.map(n => n.y));
     fadeMaxY = Math.max(...allNodes.map(n => n.y));
@@ -755,7 +756,7 @@
     }
     lastFrame = now;
 
-    if (REDUCED_MOTION) {
+    if (reducedMotion.matches) {
       // No animation wanted: skip straight to the finished tree
       for (let i = 0; i < 3000 && settledFrames <= 60; i++) {
         lastBranchAttempt = 0;
@@ -810,10 +811,14 @@
 
   // Expose rebuild function globally (the nav buttons call it)
   window.rebuildTree = startRebuild;
+  reducedMotion.addEventListener('change', wake);
 
   // Start animation
   initTree();
   window.addEventListener('resize', resizeCanvas);
+  // A font change or a wrapped contact link can resize the panel independently.
+  const observer = new ResizeObserver(resizeCanvas);
+  views.forEach(v => observer.observe(v.canvas.parentElement));
   // draw again once the web font has arrived, so the labels aren't stuck in a fallback font
   if (document.fonts) document.fonts.ready.then(wake);
   resizeCanvas();

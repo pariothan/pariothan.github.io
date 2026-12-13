@@ -2,16 +2,16 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://prosodic.net/</loc>
-    <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
+  <!-- BEGIN GENERATED POSTS -->
   <url>
     <loc>https://prosodic.net/posts/cosplay-etymology/</loc>
-    <lastmod>2026-11-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
+  <!-- END GENERATED POSTS -->
   <url>
     <loc>https://prosodic.net/projects/treditor/</loc>
     <lastmod>2026-11-23</lastmod>
@@ -26,7 +26,6 @@
   </url>
   <url>
     <loc>https://prosodic.net/projects/gravity-sim/dist/</loc>
-    <lastmod>2025-10-14</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -38,13 +37,11 @@
   </url>
   <url>
     <loc>https://prosodic.net/projects/langsim/</loc>
-    <lastmod>2025-10-14</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://prosodic.net/projects/chesstest/</loc>
-    <lastmod>2025-10-14</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>

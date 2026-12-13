@@ -3,19 +3,22 @@
    (like the headshot), and the tree gets a tall thin strip of its own down the side. */
 
 :root {
-  --bg: #0a0a0a;
-  --panel: #0e0f12;                  /* the inside of a panel */
-  --edge: #22344f;                   /* the one-pixel line around a panel */
-  --banner: #0a111d;                 /* the inside of the name banner */
-  --ink: #e8eaed;
-  --dim: rgba(232, 234, 237, 0.55);  /* dates, labels, small print */
-  --rule: #262626;                   /* thin dividing lines inside a panel */
-  --accent-green: #7cb342;
-  --accent-blue: #4285f4;
-  --accent-purple: #ab47bc;
-  --accent-yellow: #ff9800;
-  --side-width: 220px;
-  --gap: 14px;
+  --bg: #090b0d;
+  --panel: #101216;                  /* the inside of a panel */
+  --edge: #2c405c;                   /* the one-pixel line around a panel */
+  --banner: #0d1521;                 /* the inside of the name banner */
+  --ink: #e0e4e9;
+  --dim: #a0aab7;  /* dates, labels, small print */
+  --rule: #2a3039;                   /* thin dividing lines inside a panel */
+  --accent-green: #91c957;
+  --accent-blue: #73aaff;
+  --accent-purple: #c467d1;
+  --accent-yellow: #ffae36;
+  --side-width: clamp(200px, 18vw, 236px);
+  --gap: 16px;
+  --inset: clamp(22px, 2.5vw, 36px);
+  --masthead: 196px;
+  --portrait: 132px;
   --cut: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
   --font-display: "Quantico", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", "Fira Code", monospace;
@@ -26,7 +29,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: var(--gap);
   color-scheme: dark; /* dark scrollbars and form controls to match */
 }
 
@@ -34,6 +37,8 @@ body {
   margin: 0;
   font-family: "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--ink);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
   background: var(--bg);
   /* CRT dots, over a faint green grid */
   background-image:
@@ -48,7 +53,7 @@ body {
 }
 
 ::selection {
-  background: rgba(255, 152, 0, 0.45);
+  background: var(--accent-yellow);
   color: #000;
 }
 
@@ -116,10 +121,36 @@ a:hover {
   color: var(--ink);
 }
 
-a:focus-visible,
-button:focus-visible {
-  outline: 1px solid var(--ink);
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 5;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--bg);
+  transform: translateY(-160%);
+}
+.skip-link:focus {
+  transform: none;
+  color: var(--bg);
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p, li {
+  text-wrap: pretty;
 }
 
 /* --- Layout: the name on top of the page, with the side column running the full height next to both --- */
@@ -129,9 +160,9 @@ button:focus-visible {
   grid-template-rows: auto 1fr;
   gap: 0 var(--gap);
   align-items: start;
-  width: min(1240px, 100%);
+  width: min(1264px, 100%);
   margin: 0 auto;
-  padding: 0 14px 60px;
+  padding: var(--gap) var(--gap) 60px;
 }
 
 .top {
@@ -139,12 +170,13 @@ button:focus-visible {
   grid-row: 1;
   display: flex;
   align-items: center;
-  gap: 26px;
-  margin: 14px 0 var(--gap);
-  padding: 22px 26px;
+  gap: var(--inset);
+  margin-bottom: var(--gap);
+  padding: 20px var(--inset);
+  min-height: var(--masthead);
   /* a banner: the same cut-corner trick as the panels, with a brighter edge */
   position: relative;
-  background: var(--accent-blue);
+  background: #467ec8;
   clip-path: var(--cut);
 }
 
@@ -153,7 +185,7 @@ button:focus-visible {
   position: absolute;
   inset: 1px;
   z-index: -1;
-  background: var(--banner);
+  background-color: var(--banner);
   clip-path: var(--cut);
 }
 
@@ -171,20 +203,38 @@ button:focus-visible {
 /* cut corners: the headshot had them first, the panels copy it */
 .headshot {
   flex-shrink: 0;
-  width: 124px;
+  display: block;
+  width: var(--portrait);
   height: auto;
   clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
 }
 
 .site-name {
+  display: inline;
   margin: 0;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.2rem, 4.6vw, 3.3rem);
+  font-size: clamp(1.98rem, 4.3vw, 3.65rem);
   line-height: 1.1;
   letter-spacing: 0.01em;
   color: var(--accent-green);
-  text-shadow: 0 0 28px rgba(124, 179, 66, 0.35);
+  text-shadow: 0 0 24px rgba(124, 179, 66, 0.19);
+}
+
+.top > div {
+  min-width: 0;
+}
+
+.pronouns {
+  display: inline-block;
+  margin: 0 0 0 0.4em;
+  vertical-align: 0.16em;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1rem, 1.65vw, 1.35rem);
+  font-weight: 400;
+  color: #b3c6a0;
+  text-shadow: none;
 }
 
 /* on blog post pages the name is a link back home */
@@ -194,17 +244,17 @@ button:focus-visible {
 }
 
 .site-name .kanji {
-  margin-right: 0.3em;
+  margin-right: 0.28em;
   color: var(--accent-purple);
-  text-shadow: 0 0 28px rgba(171, 71, 188, 0.45);
+  text-shadow: 0 0 18px rgba(171, 71, 188, 0.25);
 }
 
 .tagline {
   margin: 10px 0 0;
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-size: clamp(1.05rem, 1.8vw, 1.45rem);
   line-height: 1.3;
-  color: rgba(232, 234, 237, 0.75);
+  color: #bec9d7;
 }
 
 /* --- Panels: a one-pixel edge with two corners cut --- */
@@ -227,12 +277,12 @@ button:focus-visible {
 .view,
 .post {
   margin-bottom: var(--gap);
-  padding: 22px 28px 26px;
+  padding: 28px var(--inset);
 }
 
 /* Arriving by a link like prosodic.net/#cv, the browser wants to scroll that section to the top
    of the window, which would hide the name. A margin this big keeps the page at the very top. */
-.view {
+body[data-view] .view {
   scroll-margin-top: 100vh;
 }
 
@@ -247,11 +297,11 @@ button:focus-visible {
 
 .page-title h2 {
   margin: 0;
-  font-size: 1.7rem;
-  line-height: 1.1;
+  font-size: clamp(1.45rem, 2.45vw, 1.95rem);
+  line-height: 1.2;
   letter-spacing: 0.01em;
   color: var(--accent-green);
-  text-shadow: 0 0 24px rgba(124, 179, 66, 0.3);
+  text-shadow: 0 0 18px rgba(124, 179, 66, 0.14);
 }
 
 .page-title p {
@@ -259,9 +309,118 @@ button:focus-visible {
   color: var(--dim);
 }
 
-/* the hello panel keeps some height while it has nothing written in it yet */
-#me {
-  min-height: 170px;
+/* --- The intro panel --- */
+/* Its title is written in IPA and is the biggest panel title on the page, so it reads as the way in.
+   The display font has no phonetic letters, so it borrows the monospace one. */
+.intro {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  align-items: center;
+  gap: var(--inset);
+}
+
+.ipa {
+  margin: 0;
+  font: bold clamp(2.1rem, 3.7vw, 3.2rem)/1 var(--font-mono);
+  color: var(--accent-green);
+  text-shadow: 0 0 22px rgba(124, 179, 66, 0.2);
+}
+
+.intro p {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* A phrase set on a line of its own the way a linguistics paper sets a translation:
+   indented, in italics, in single quotes. No bar, because nobody is being quoted. */
+.intro .said {
+  margin: 0.35em 0;
+  padding-left: 1.5em;
+  font-style: italic;
+  font-size: 1.32rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.intro .said::before {
+  content: "\2018";
+  color: var(--accent-green);
+}
+
+.intro .said::after {
+  content: "\2019";
+  color: var(--accent-green);
+}
+
+/* A run of separate statements, one to a line, each behind a short green dash.
+   On a wide screen they fill two columns so the panel doesn't get too tall. */
+#me .lines {
+  columns: 2;
+  column-gap: calc(var(--inset) * 2);
+  column-rule: 1px solid var(--rule);
+  margin: 24px 0 20px;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+}
+
+#me .lines li {
+  position: relative;
+  break-inside: avoid;
+  margin: 0;
+  padding: 6px 0 6px 23px;
+  font-size: 1.02rem;
+  line-height: 1.45;
+}
+
+#me .lines li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.08em;
+  width: 12px;
+  border-top: 1px solid var(--accent-green);
+}
+
+/* the question it all ends on */
+#me > p.ask {
+  margin: 0 0 20px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  color: var(--accent-green);
+}
+
+/* abbreviations stand out in the text, and are spelled out in a key underneath */
+#me abbr {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent-blue);
+  text-decoration: none;
+  cursor: help;
+}
+
+#me .key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0;
+  color: var(--dim);
+}
+
+#me .key b {
+  margin-right: 6px;
+  letter-spacing: 0.08em;
+  color: var(--accent-blue);
 }
 
 /* --- Entries (projects, blog posts, CV items): just text with a line above --- */
@@ -284,35 +443,49 @@ button:focus-visible {
   margin-bottom: 0;
 }
 
-/* Tags: small outlined pills */
+/* Catalog labels sit under the title, quieter than a link. */
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 8px;
-  margin-bottom: 12px;
+  gap: 5px 7px;
+  margin-bottom: 14px;
+  font: 0.73rem/1.4 var(--font-mono);
+  letter-spacing: 0.03em;
 }
 
 .tag {
-  padding: 3px 10px;
-  border: 1px solid rgba(124, 179, 66, 0.55);
-  border-radius: 999px;
-  background: rgba(124, 179, 66, 0.07);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent-green);
+  padding: 2px 6px;
+  border: 1px solid #394d30;
+  border-radius: 3px;
+  color: #aad185;
+  overflow-wrap: anywhere;
 }
 
-.tags + h3 {
-  margin-top: 0;
+#projects h3, .post-link h3 {
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  line-height: 1.25;
+  margin: 0 0 10px;
 }
 
-/* --- Project pictures --- */
+#projects h3 a, .post-link h3 {
+  text-decoration: underline;
+  text-decoration-color: #996b2b;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+#projects h3 a:hover, .post-link:hover h3, .post-link:focus-visible h3 {
+  text-decoration-color: currentColor;
+  color: var(--ink);
+}
+
+#projects .entry > p { max-width: 76ch; }
+
+/* The project illustrations share a right margin and width. */
 .with-picture {
   display: flex;
-  gap: 28px;
-  align-items: flex-start;
+  gap: var(--inset);
+  align-items: start;
 }
 
 .with-picture-text {
@@ -320,27 +493,49 @@ button:focus-visible {
   min-width: 0;
 }
 
-.with-picture .picture {
-  flex-shrink: 0;
-  width: 260px;
-}
-
-/* a picture that is a drawing, not a screenshot: a bit bigger, with a line around it */
-.with-picture .picture--drawn {
-  width: 300px;
+.project-preview {
+  flex: none;
+  width: 33%;
   border: 1px solid var(--rule);
 }
+
+.project-preview:hover { border-color: var(--accent-yellow); }
 
 .picture {
   display: block;
   max-width: 100%;
   height: auto;
-  margin-top: 6px;
 }
 
+.project-preview .picture { width: 100%; }
+
 /* --- CV: one plain column --- */
+#cv .page-title {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px;
+}
+
+#cv .page-title p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.print-cv {
+  padding: 9px 4px;
+  border: none;
+  background: none;
+  color: var(--accent-yellow);
+  font: 0.86rem var(--font-mono);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.print-cv:hover, .private-demo-btn:hover { color: var(--ink); }
+
 #cv .entry {
-  padding: 10px 0;
+  padding: 12px 0;
   border-top: none;
 }
 
@@ -358,15 +553,28 @@ button:focus-visible {
 }
 
 #cv article > h2 {
-  margin-top: 40px;
+  margin-top: 26px;
 }
 
 #cv .entry > h2 {
-  margin-top: 22px;
+  margin-top: 8px;
 }
 
+#cv .entry p + p { margin-top: 0.4em; }
+#cv .entry p { margin-bottom: 0; }
+
 #cv h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
   font-size: 1.15rem;
+}
+
+.cv-date {
+  flex: none;
+  font: 0.82rem var(--font-mono);
+  color: var(--dim);
 }
 
 #cv h3 + p {
@@ -389,35 +597,51 @@ button:focus-visible {
   flex-direction: column;
   gap: var(--gap);
   position: sticky;
-  top: 14px;
-  height: calc(100svh - 28px);
-  margin-top: 14px;
+  top: var(--gap);
+  height: calc(100svh - 2 * var(--gap));
   text-align: right;
 }
 
 .nav-section,
 .links-section {
-  padding: 14px 16px 16px;
+  padding: 14px 16px;
 }
 
 .nav-separator,
 .links-separator {
-  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   letter-spacing: 0.16em;
   color: var(--accent-blue);
-  text-shadow: 0 0 18px rgba(66, 133, 244, 0.5);
+}
+
+.nav-separator::before,
+.links-separator::before {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--edge);
 }
 
 .button-frame,
 .links-frame {
   display: grid;
-  gap: 6px;
+  gap: 4px;
 }
 
-.links-frame {
-  gap: 4px;
+.nav-section {
+  display: flex;
+  flex-direction: column;
+  min-height: var(--masthead);
+}
+
+.button-frame {
+  flex: 1;
+  grid-template-rows: repeat(4, 1fr);
 }
 
 .navbtn,
@@ -453,7 +677,9 @@ button:focus-visible {
    The navigation ones are bigger, and the page you are on is filled in green. */
 .button-frame .navbtn,
 .links-frame .linkbtn {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
   width: 100%;
   letter-spacing: 0.05em;
   text-align: right;
@@ -462,16 +688,16 @@ button:focus-visible {
 }
 
 .button-frame .navbtn {
-  padding: 9px 12px;
+  padding: 5px 12px;
   font-size: 1rem;
   font-weight: 700;
-  background: #17181c;
+  background: #191e26;
 }
 
 .links-frame .linkbtn {
-  padding: 6px 12px;
+  padding: 7px 12px;
   font-size: 0.92rem;
-  background: #121419;
+  background: #141920;
 }
 
 .button-frame .navbtn:hover {
@@ -516,10 +742,17 @@ button:focus-visible {
 /* The prosodic tree fills whatever is left between the nav and the links */
 .tree-section {
   flex: 1;
-  min-height: 160px;
+  min-height: 164px;
   overflow: hidden;
-  --tree-opacity: 0.9;
-  --tree-font-size: 15;
+  --tree-opacity: 1;
+  --tree-font-size: 16;
+}
+
+.tree-section::before {
+  background-color: var(--panel);
+  background-image: radial-gradient(circle, #1e2731 0.7px, transparent 1px);
+  background-size: 16px 16px;
+  background-position: center;
 }
 
 .tree-canvas {
@@ -546,7 +779,7 @@ button:focus-visible {
   appearance: none;
   background: none;
   border: none;
-  padding: 0;
+  padding: 6px 0;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
@@ -559,46 +792,56 @@ button:focus-visible {
   color: var(--ink);
 }
 
-.blog-tag-btn.active {
+.blog-tag-btn[aria-pressed="true"] {
   color: var(--accent-green);
 }
 
 .post-link {
-  display: block;
+  display: flex;
+  gap: var(--inset);
+  align-items: center;
   text-decoration: none;
   color: inherit;
 }
 
-.post-link:hover {
-  color: inherit;
+.post-preview {
+  flex: none;
+  width: 33%;
+  height: auto;
 }
 
-.post-link:hover h3 {
-  color: var(--accent-yellow);
-}
+.post-link:hover { color: inherit; }
 
-.post-card-meta,
-.post-header-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
+.post-date {
+  display: block;
+  margin-bottom: 10px;
+  font: 0.82rem var(--font-mono);
   color: var(--dim);
 }
 
 .post-link h3 {
-  margin-top: 0;
-}
-
-.post-link .tags {
-  margin: 8px 0;
+  max-width: 38ch;
+  color: var(--accent-yellow);
 }
 
 .post-excerpt {
-  color: var(--dim);
+  color: #c2cbd6;
+  max-width: 58ch;
+  margin: 0.9em 0;
+  font-size: 1.12rem;
   font-style: italic;
+  text-wrap: balance;
+}
+
+.post-link .tags, .post-header .tags {
+  gap: 4px 14px;
+  margin: 14px 0 0;
+}
+
+.post-link .tag, .post-header .tag {
+  padding: 0;
+  border: 0;
+  color: #a3b990;
 }
 
 .blog-status {
@@ -609,15 +852,27 @@ button:focus-visible {
 
 /* --- Post page --- */
 .post-header {
-  margin-bottom: 24px;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
 }
 
-.post-header .tags {
-  margin: 14px 0 0;
+.post-header h1 {
+  max-width: 42ch;
+  line-height: 1.2;
 }
 
 .post-body {
-  padding: 0 0 28px;
+  max-width: 72ch;
+  margin: 0 auto;
+  padding: 0 0 24px;
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  overflow-wrap: anywhere;
+}
+
+.post-body p, .post-body li {
+  font-size: inherit;
+  line-height: 1.7;
 }
 
 .post-body ol > li {
@@ -660,7 +915,7 @@ button:focus-visible {
   max-height: 620px; /* so the tall diagrams still fit on a screen */
   width: auto;
   height: auto;
-  margin: 1.8em 0;
+  margin: 1.8em auto;
 }
 
 .post-body hr {
@@ -718,15 +973,21 @@ button:focus-visible {
 
 /* --- Glossary term tooltips --- */
 .term {
-  border-bottom: 1px dotted var(--accent-yellow);
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline dotted var(--accent-yellow);
+  text-underline-offset: 4px;
   cursor: help;
 }
 
 .term:hover,
-.term:focus,
+.term:focus-visible,
 .term.is-active {
   color: var(--accent-yellow);
-  outline: none;
 }
 
 /* Single shared popover, positioned in JS and appended to <body> */
@@ -734,9 +995,10 @@ button:focus-visible {
   position: fixed;
   max-width: min(320px, 86vw);
   padding: 10px 14px;
-  background: #161616;
-  border: 1px solid #3a3a3a;
-  font-size: 0.82rem;
+  background: var(--banner);
+  border: 1px solid #467ec8;
+  box-shadow: 0 6px 20px #0009;
+  font-size: 0.94rem;
   line-height: 1.45;
   opacity: 0;
   pointer-events: none;
@@ -763,7 +1025,7 @@ button:focus-visible {
   background: none;
   border: none;
   border-bottom: 1px solid var(--dim);
-  font-size: 14px;
+  font-size: 1rem;
   font-family: var(--font-mono);
 }
 
@@ -780,136 +1042,127 @@ button:focus-visible {
 
 /* --- Responsive --- */
 
-/* A short window has no room to keep all three side panels on screen at once,
-   so the side column stops following and scrolls away with the page. */
-@media (max-height: 640px) and (min-width: 768px) {
-  .sidebar {
-    position: static;
-    height: auto;
-  }
-
-  .tree-section {
-    flex: none;
-    height: 260px;
-  }
+/* The title and the greeting stack before their lines become cramped. */
+@media (max-width: 1090px) {
+  :root { --gap: 12px; --masthead: 188px; --portrait: clamp(94px, 11vw, 122px); }
+  .intro { grid-template-columns: 1fr; gap: 18px; }
+  #me .lines { column-gap: 36px; }
+  .project-preview { width: 35%; }
 }
 
-/* Phones (below 768px): one column. Name, navigation, the tree (home page only), the page, links. */
+@media (max-width: 930px) {
+  .site-name { font-size: 3.8vw; }
+  .with-picture, .post-link { flex-direction: column; gap: 14px; }
+  .post-link { align-items: start; }
+  .post-preview { align-self: center; width: min(100%, 310px); }
+  .project-preview { width: min(100%, 460px); }
+  #cv h3 { flex-direction: column; }
+  #me .lines { columns: 1; }
+}
+
+/* In a short window the links still need to be reachable. */
+@media (max-height: 650px) and (min-width: 768px) {
+  .sidebar { position: static; height: auto; }
+  .tree-section { flex: none; height: 280px; }
+}
+
 @media (max-width: 767px) {
+  :root {
+    --gap: 10px;
+    --portrait: clamp(66px, 18vw, 98px);
+    --inset: clamp(16px, 4vw, 24px);
+    --masthead: 0px;
+  }
+
+  html { scroll-padding-top: 72px; }
+
   .site {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
-    padding: 0 12px 36px;
+    padding-bottom: 24px;
   }
 
-  .top {
-    gap: 16px;
-    margin: 12px 0;
-    padding: 16px 18px;
-  }
+  .top { gap: 14px; padding: 16px var(--inset); }
+  .site-name { font-size: clamp(1.12rem, 6.1vw, 2.6rem); text-wrap: wrap; }
+  .pronouns { margin: 3px 0 0; font-size: 0.94rem; vertical-align: baseline; }
+  .tagline { font-size: 1rem; margin-top: 6px; text-wrap: wrap; }
+  .tagline span { display: inline-block; }
 
-  .headshot {
-    width: 80px;
-  }
-
-  p,
-  li {
-    font-size: 1rem;
-  }
-
-  .tagline {
-    font-size: 1rem;
-  }
-
-  /* the side column comes apart, and its three panels take their own places in the single column */
-  .sidebar {
-    display: contents;
-    text-align: left;
-  }
-
+  .sidebar { display: contents; }
   .nav-section {
     grid-column: 1;
     grid-row: 2;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 7px;
     margin-bottom: var(--gap);
-    text-align: left;
   }
+  .nav-separator { display: none; }
 
   .tree-section {
     grid-column: 1;
     grid-row: 3;
-    height: 220px;
+    height: 194px;
     margin-bottom: var(--gap);
+    --tree-font-size: 14;
   }
 
-  /* only the home page has room for the tree on a phone */
-  body:not([data-view="me"]) .tree-section {
-    display: none;
+  body:not([data-view="me"]) .tree-section { display: none; }
+  .page { grid-row: 4; }
+  .links-section { grid-row: 5; }
+  .button-frame {
+    grid-template-rows: auto;
+    grid-template-columns: 1fr 1.8fr 1fr 1.2fr;
   }
-
-  .page {
-    grid-row: 4;
-  }
-
-  .links-section {
-    grid-column: 1;
-    grid-row: 5;
-    text-align: left;
-  }
-
-  .nav-section,
-  .links-section {
-    padding: 12px 14px 12px;
-  }
-
-  .nav-separator,
-  .links-separator {
-    margin-bottom: 8px;
-  }
-
-  .button-frame,
-  .links-frame {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 6px;
-  }
-
-  /* the rows turn into a line of buttons, comfortable to tap, with the bar underneath */
-  .button-frame .navbtn,
-  .links-frame .linkbtn {
-    width: auto;
-    padding: 8px 8px;
-    font-size: 0.86rem;
-    text-align: left;
+  .links-frame { grid-template-columns: 1fr 1fr; }
+  .button-frame .navbtn, .links-frame .linkbtn {
+    padding: 9px 2px;
+    min-height: 42px;
     border-right: 0;
     border-bottom: 2px solid var(--rule);
+    justify-content: center;
+    font-size: clamp(0.78rem, 3.6vw, 0.95rem);
   }
 
-  .view,
-  .post {
-    padding: 14px 16px 18px;
-  }
+  .view, .post { padding: 20px var(--inset); }
+  .tags { gap: 4px; font-size: 0.7rem; letter-spacing: 0; }
+  .tag { padding: 2px 5px; }
+  .intro p, p, li { font-size: 1rem; }
+  .intro p:last-child { text-wrap: balance; }
+  .intro .said { text-wrap: balance; padding-left: 0.8em; font-size: 1.15rem; }
+  #me .lines { padding-top: 12px; margin: 18px 0; }
+  #me .key { display: grid; }
+  #me .key b { display: inline-block; width: 3ch; }
+  .post-body ul, .post-body ol { margin-left: 1.25em; }
+  .post-nav { flex-direction: column; gap: 0; }
+  .post-nav .navbtn { padding: 10px 0; text-align: left; }
+  .post-nav-btn--empty { display: none; }
+}
 
-  .with-picture {
-    flex-direction: column;
-    gap: 14px;
+@media (max-width: 550px) {
+  .top { position: relative; align-items: flex-start; gap: 12px; }
+  .pronouns {
+    position: absolute;
+    left: var(--inset);
+    bottom: 10px;
+    text-align: center;
+    width: var(--portrait);
+    line-height: 1;
   }
+  .top:has(.pronouns) { padding-bottom: 31px; }
+  .top > div { align-self: center; }
+  .top:has(.pronouns) > div { margin-top: 8px; }
+  .site-name { font-size: min(6.3vw, 2rem); }
+  .intro p:first-child span { display: block; }
+  #me > p.ask { font-size: 1.19rem; text-wrap: balance; }
+  #cv .page-title h2 { font-size: 1.3rem; }
+}
 
-  .with-picture .picture,
-  .with-picture .picture--drawn {
-    width: 100%;
-  }
+@media (scripting: none) {
+  .tree-section, #personal-website-link { display: none; }
+}
 
-  .post-nav {
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .post-nav .navbtn {
-    padding: 8px 0;
-    text-align: left;
-  }
-
-  .post-nav-btn--empty {
-    display: none;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .button-frame .navbtn, .links-frame .linkbtn { transition: none; }
 }

@@ -1,6 +1,7 @@
 ---
 title: "Trilingual Contact in Derivational Morphology: The Etymology of \"Cosplay\""
 date: 2024-01-26
+preview: blend.svg
 tags: [linguistics, morphology, etymology, contact-linguistics, japanese, pop-culture, english, chinese]
 excerpt: "\"No, 'cosplay' is not trivial or incidental. Only contact linguistics can explain it.\""
 terms:

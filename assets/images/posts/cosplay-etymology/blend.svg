@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 160" fill="none">
+  <title>How costume and play combine in Japanese</title>
+  <g font-family="ui-monospace, Menlo, monospace" text-anchor="middle">
+    <g font-size="15" fill="#a0aab7">
+      <text x="79" y="22">costume</text>
+      <text x="239" y="22">play</text>
+    </g>
+    <g font-size="18" fill="#8592a3">
+      <text x="79" y="52"><tspan fill="#91c957">ko.su</tspan>.tuu.mu</text>
+      <text x="239" y="52"><tspan fill="#73aaff">pu.re</tspan>i</text>
+    </g>
+    <path d="M50 63 118 97M234 63 192 97" stroke="#788595" stroke-width="1.25"/>
+    <text x="155" y="120" font-size="20" fill="#788595"><tspan fill="#91c957">ko.su</tspan>.<tspan fill="#73aaff">pu.re</tspan></text>
+    <text x="155" y="149" font-size="16" fill="#e0e4e9">cosplay</text>
+  </g>
+</svg>

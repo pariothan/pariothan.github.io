@@ -7,32 +7,28 @@
   <meta name="theme-color" content="#0a0a0a" />
   <title>Private demo</title>
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="stylesheet" href="../../style.css" />
   <style>
-    :root { --bg: #0a0a0a; --ink: #e8eaed; --card: #1a1a1a; --card-dark: #252525; --green: #7cb342; --yellow: #ff9800; --red: #f44336; }
-    * { box-sizing: border-box; }
-    html, body { height: 100%; }
-    body { margin: 0; display: grid; place-items: center; background: var(--bg); color: var(--ink);
-      background-image: radial-gradient(circle, rgba(160, 180, 100, 0.05) 1px, transparent 1px); background-size: 6px 6px;
-      font-family: "JetBrains Mono", "Fira Code", ui-monospace, Menlo, monospace; }
-    main { width: min(360px, calc(100vw - 32px)); background: var(--card); border: 1px solid #333; padding: 20px;
-      clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px)); }
-    h1 { margin: 0 0 16px; font-size: 14px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--yellow); }
-    form { display: flex; gap: 8px; }
-    input { flex: 1; min-width: 0; padding: 10px; font: inherit; font-size: 14px; color: var(--ink); background: var(--bg); border: 1px solid #333; }
-    input:focus, button:focus { outline: 2px solid var(--yellow); outline-offset: 2px; }
-    button { padding: 10px 14px; font: inherit; font-size: 14px; color: var(--yellow); background: var(--card-dark); border: 1px solid #333; cursor: pointer; }
-    button:hover { color: var(--green); }
-    button:disabled, input:disabled { opacity: 0.5; cursor: default; }
-    #status { min-height: 1.4em; margin: 14px 0 0; font-size: 12px; color: #9aa0a6; }
-    #status.bad { color: var(--red); }
-    #bar { height: 2px; margin-top: 10px; background: #333; }
-    #bar i { display: block; height: 100%; width: 0; background: var(--green); transition: width 0.15s linear; }
-    a { color: #9aa0a6; font-size: 12px; }
-    .back { display: block; margin-top: 16px; }
+    body { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; }
+    main { width: min(390px, calc(100% - 32px)); padding: 24px; }
+    h1 { margin: 0 0 20px; color: var(--accent-blue); font: 0.85rem var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; }
+    form { display: flex; gap: 10px; }
+    input, button { min-height: 44px; font: 1rem var(--font-mono); border: 1px solid var(--edge); }
+    input { flex: 1; min-width: 0; padding: 10px; color: var(--ink); background: var(--bg); }
+    input:focus { outline: 1px solid var(--accent-yellow); outline-offset: 1px; }
+    button { padding: 8px 16px; color: var(--bg); background: var(--accent-green); border: 0; cursor: pointer; }
+    button:hover { background: var(--ink); }
+    button:disabled, input:disabled { opacity: 0.6; cursor: default; }
+    #status { margin: 0; font-size: 0.9rem; color: var(--dim); }
+    #status.bad { color: #ff867d; }
+    #bar { height: 2px; margin: 18px 0 10px; background: var(--rule); }
+    #bar i { display: block; height: 100%; width: 0; background: var(--accent-green); transition: width 0.15s linear; }
+    .back { display: inline-block; margin-top: 8px; color: var(--dim); font: 0.8rem var(--font-mono); }
+    .back:hover { color: var(--accent-yellow); }
   </style>
 </head>
 <body>
-  <main>
+  <main class="panel">
     <h1>Private demo</h1>
     <form id="door" autocomplete="off">
       <input id="key" type="password" placeholder="Password" aria-label="Password" autocomplete="off" autofocus required />
@@ -40,7 +36,7 @@
     </form>
     <div id="bar"><i></i></div>
     <p id="status" role="status" aria-live="polite"></p>
-    <a class="back" href="../../#projects">&#8592; Back</a>
+    <a class="back" href="../../#projects">&#8592; Projects</a>
   </main>
   <script>
   (() => {
@@ -51,6 +47,13 @@
     const busy = (on) => { field.disabled = go.disabled = on; };
     const hex = (bytes) => Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
     let sealed = null;
+
+    // Consume the handoff immediately, including when loading the demo fails.
+    let waiting;
+    try {
+      waiting = sessionStorage.getItem(STORE);
+      sessionStorage.removeItem(STORE);
+    } catch { /* Direct entry still works without session storage. */ }
 
     if (!('serviceWorker' in navigator) || !window.crypto || !crypto.subtle || !('caches' in window) || !('DecompressionStream' in window)) {
       say('This browser cannot open the demo. Try a current Chrome, Edge or Firefox.', true); busy(true); return;
@@ -69,6 +72,7 @@
     }
 
     async function open(password) {
+      field.value = '';
       busy(true); say('Loading…'); bar.style.width = '2%';
       let data;
       try { data = await payload(); } catch { busy(false); bar.style.width = '0'; say('Could not load the demo. Try again in a moment.', true); return; }
@@ -81,7 +85,6 @@
         const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: ITER, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
         plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, body);
       } catch {
-        sessionStorage.removeItem(STORE);
         busy(false); bar.style.width = '0'; say('Wrong password.', true); field.value = ''; field.focus(); return;
       }
       try {
@@ -89,13 +92,14 @@
         const raw = new Uint8Array(await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
         const n = new DataView(raw.buffer).getUint32(0, true), index = JSON.parse(new TextDecoder().decode(raw.subarray(4, 4 + n))), start = 4 + n;
         const name = PREFIX + hex(data.subarray(4, 12));
-        for (const old of await caches.keys()) if (old.startsWith(PREFIX)) await caches.delete(old);
         const cache = await caches.open(name), app = new URL('app/', location.href);
         await Promise.all(index.map((f) => cache.put(new URL(f.path, app).href, new Response(raw.subarray(start + f.offset, start + f.offset + f.size), { headers: { 'Content-Type': f.type, 'Content-Length': String(f.size) } }))));
         await navigator.serviceWorker.register('sw.js', { scope: './' });
         await navigator.serviceWorker.ready;
+        for (const old of await caches.keys()) {
+          if (old !== name && old.startsWith(PREFIX)) await caches.delete(old);
+        }
         bar.style.width = '100%';
-        sessionStorage.removeItem(STORE);
         location.href = app.href;
       } catch {
         busy(false); bar.style.width = '0'; say('Something went wrong opening the demo. Reload and try again.', true);
@@ -103,9 +107,10 @@
     }
 
     form.addEventListener('submit', (e) => { e.preventDefault(); if (field.value) open(field.value); });
-    // arriving from the button on the main site: the password typed there is waiting
-    let waiting = null; try { waiting = sessionStorage.getItem(STORE); } catch {}
-    if (waiting) open(waiting);
+    if (waiting) {
+      open(waiting);
+      waiting = null;
+    }
   })();
   </script>
 </body>

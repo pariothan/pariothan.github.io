@@ -27,7 +27,6 @@
     --color-info: #3b82f6;
 
     /* Dimensions */
-    --header-height: 56px;
     --panel-width: 360px;
 }
 
@@ -51,19 +50,24 @@ body {
    HEADER & CONTROLS
    ============================================ */
 
+#app {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100vh;
+    height: 100dvh;
+}
+
 .controls {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: var(--header-height);
+    min-height: 56px;
+    flex-wrap: wrap;
+    gap: 10px;
     background: var(--bg-secondary);
     border-bottom: 1px solid var(--border-default);
     z-index: 1000;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 20px;
+    padding: 10px 20px;
 }
 
 .control-group {
@@ -82,6 +86,7 @@ body {
 }
 
 .simulation-stats {
+    font-variant-numeric: tabular-nums;
     display: flex;
     gap: 20px;
     font-size: 12px;
@@ -116,6 +121,7 @@ body {
     background: var(--accent-dim);
 }
 
+.control-btn[aria-expanded="true"],
 .control-btn.playing {
     background: var(--accent-dim);
     border-color: var(--accent-primary);
@@ -154,15 +160,14 @@ label {
    ============================================ */
 
 .main-content {
-    position: absolute;
-    top: var(--header-height);
-    left: 0;
-    right: 0;
-    bottom: 0;
+    position: relative;
+    grid-area: 2 / 1;
+    min-width: 0;
     display: flex;
 }
 
 .canvas-container {
+    min-width: 0;
     flex: 1;
     position: relative;
     overflow: hidden;
@@ -191,11 +196,11 @@ label {
    ============================================ */
 
 .language-panel {
-    position: fixed;
-    top: var(--header-height);
+    position: absolute;
+    top: 0;
     right: 0;
     width: var(--panel-width);
-    height: calc(100vh - var(--header-height));
+    height: 100%;
     background: var(--bg-secondary);
     border-left: 1px solid var(--border-default);
     z-index: 900;
@@ -683,11 +688,9 @@ label {
    ============================================ */
 
 .stats-panel {
-    position: fixed;
-    top: var(--header-height);
-    left: 0;
+    grid-area: 2 / 1;
     width: 300px;
-    height: calc(100vh - var(--header-height));
+    height: 100%;
     background: var(--bg-secondary);
     border-right: 1px solid var(--border-default);
     z-index: 800;
@@ -864,38 +867,51 @@ label {
    RESPONSIVE
    ============================================ */
 
-@media (max-width: 768px) {
-    .controls {
-        flex-direction: column;
-        height: auto;
-        padding: 12px;
-        gap: 10px;
-    }
-
-    .control-group {
-        flex-wrap: wrap;
-        gap: 8px;
+@media (max-width: 1350px) {
+    .control-group:first-child {
         width: 100%;
+        justify-content: space-between;
+    }
+}
+
+@media (max-width: 960px) {
+    .controls {
+        padding: 10px 12px;
+        gap: 8px;
         justify-content: center;
     }
 
-    .controls h1 {
-        font-size: 14px;
+    .control-group, .control-group:first-child {
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
     }
 
-    .main-content {
-        top: auto;
-        position: relative;
-    }
+    .controls h1 { font-size: 14px; margin: 0; }
+    .control-btn { padding: 8px 10px; }
+    .control-select { min-width: 0; padding: 8px 4px; }
+}
 
-    .language-panel,
-    .stats-panel {
-        width: 100%;
-        top: 0;
-        height: 100vh;
-    }
+@media (max-width: 650px) {
+    .control-group { width: 100%; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr 1.6fr 1fr 1.3fr; gap: 4px; }
+    .control-btn { padding: 10px 0; }
+    .simulation-stats { gap: 10px; font-size: 11px; }
+    .simulation-stats span::before { margin-right: 3px; }
+    .language-panel, .stats-panel { width: 100%; }
+    .modal-content { width: 95%; }
+    .modal-body, .modal-footer { padding: 12px; }
+    .setting-item .hint { color: var(--text-secondary); }
+}
 
-    .modal-content {
-        width: 95%;
-    }
+@media (max-width: 405px) {
+    .simulation-stats { gap: 9px; }
+    .simulation-stats span::before { content: none; }
+    #vocabulary-label { display: none !important; }
+}
+
+@media (max-width: 350px) {
+    .controls { padding: 8px; }
+    .control-btn { font-size: 11px; }
+    .simulation-stats { font-size: 10px; justify-content: center; flex-wrap: wrap; }
 }

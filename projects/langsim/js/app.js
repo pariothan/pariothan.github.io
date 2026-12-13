@@ -37,6 +37,11 @@ class LanguageEvolutionApp {
         this.mapModeSelect = document.getElementById('mapmode-select');
         this.vocabularySelect = document.getElementById('vocabulary-select');
         this.vocabularyLabel = document.getElementById('vocabulary-label');
+        // Offer the same meanings as the seed lexicons.
+        for (const meaning of VocabularyModule.getVocabularySubset().sort((a, b) => a.localeCompare(b))) {
+            this.vocabularySelect.add(new Option(meaning, meaning));
+        }
+        this.vocabularySelect.value = 'tree';
 
         // Statistics display
         this.tickCounter = document.getElementById('tick-counter');
@@ -55,6 +60,7 @@ class LanguageEvolutionApp {
 
         // Statistics panel
         this.statsPanel = document.getElementById('stats-panel');
+        this.statsBtn = document.getElementById('stats-btn');
 
         // Help overlay
         this.helpOverlay = document.getElementById('help-overlay');
@@ -82,6 +88,7 @@ class LanguageEvolutionApp {
 
         // Panel controls
         this.closePanelBtn.addEventListener('click', () => this.hideLanguagePanel());
+        this.statsBtn.addEventListener('click', () => this.toggleStatsPanel());
 
         // Settings modal
         this.closeSettingsBtn.addEventListener('click', () => this.hideSettings());
@@ -105,7 +112,7 @@ class LanguageEvolutionApp {
         this.setupSettingsInputs();
 
         // Resize handling
-        window.addEventListener('resize', () => this.handleResize());
+        new ResizeObserver(() => this.handleResize()).observe(this.canvas.parentElement);
 
         // Close modals on escape or outside click
         this.setupModalHandling();
@@ -131,9 +138,9 @@ class LanguageEvolutionApp {
     showWorldGenModal() {
         this.worldGenModal.classList.remove('hidden');
         // Update input values with current settings
-        document.getElementById('gen-grid-width').value = this.getSettingValue('grid-width', CONFIG.GRID_W);
-        document.getElementById('gen-grid-height').value = this.getSettingValue('grid-height', CONFIG.GRID_H);
-        document.getElementById('gen-land-prob').value = this.getSettingValue('land-prob', CONFIG.LAND_PROB_INIT);
+        document.getElementById('gen-grid-width').value = CONFIG.GRID_W;
+        document.getElementById('gen-grid-height').value = CONFIG.GRID_H;
+        document.getElementById('gen-land-prob').value = CONFIG.LAND_PROB_INIT;
         document.getElementById('gen-land-prob-value').textContent = document.getElementById('gen-land-prob').value;
     }
 
@@ -142,32 +149,14 @@ class LanguageEvolutionApp {
     }
 
     async confirmGenerateWorld() {
+        if (![...this.worldGenModal.querySelectorAll('input')].every(input => input.reportValidity())) return;
+
+        CONFIG.GRID_W = document.getElementById('gen-grid-width').valueAsNumber;
+        CONFIG.GRID_H = document.getElementById('gen-grid-height').valueAsNumber;
+        CONFIG.LAND_PROB_INIT = document.getElementById('gen-land-prob').valueAsNumber;
+        this.seedLanguageCount = document.getElementById('gen-seed-languages').valueAsNumber;
         this.hideWorldGenModal();
-
-        // Get values from modal
-        const width = parseInt(document.getElementById('gen-grid-width').value);
-        const height = parseInt(document.getElementById('gen-grid-height').value);
-        const landProb = parseFloat(document.getElementById('gen-land-prob').value);
-        const seedLanguages = parseInt(document.getElementById('gen-seed-languages').value);
-
-        // Temporarily update config
-        const originalWidth = CONFIG.GRID_W;
-        const originalHeight = CONFIG.GRID_H;
-        const originalLandProb = CONFIG.LAND_PROB_INIT;
-
-        CONFIG.GRID_W = width;
-        CONFIG.GRID_H = height;
-        CONFIG.LAND_PROB_INIT = landProb;
-
-        // Store seed languages count for simulation
-        this.seedLanguageCount = seedLanguages;
-
         await this.generateNewWorld();
-
-        // Restore original config
-        CONFIG.GRID_W = originalWidth;
-        CONFIG.GRID_H = originalHeight;
-        CONFIG.LAND_PROB_INIT = originalLandProb;
     }
 
     setupModalHandling() {
@@ -178,6 +167,7 @@ class LanguageEvolutionApp {
                 this.hideLanguagePanel();
                 this.hideHelp();
                 this.hideWorldGenModal();
+                if (!this.statsPanel.classList.contains('hidden')) this.toggleStatsPanel();
             }
         });
 
@@ -208,20 +198,6 @@ class LanguageEvolutionApp {
 
             // Generate initial world
             await this.generateNewWorld();
-
-            this.updateUI();
-
-            console.log('Language Evolution Simulator initialized');
-            console.log('Controls:');
-            console.log('  Space - Pause/Resume simulation');
-            console.log('  R - Reset simulation');
-            console.log('  N - Generate new world');
-            console.log('  M - Cycle map modes');
-            console.log('  V - Cycle vocabulary words');
-            console.log('  S - Toggle statistics panel');
-            console.log('  H or ? - Show/hide help');
-            console.log('  Click on a language area to view details');
-
         } catch (error) {
             console.error('Failed to initialize application:', error);
             this.showError('Failed to initialize application');
@@ -233,64 +209,52 @@ class LanguageEvolutionApp {
         this.pauseSimulation();
 
         try {
-            console.log('Starting world generation...');
             this.updateProgress(10);
             await this.sleep(50);
 
             // Generate world using current settings
-            const width = this.getSettingValue('grid-width', CONFIG.GRID_W);
-            const height = this.getSettingValue('grid-height', CONFIG.GRID_H);
-            const landProb = this.getSettingValue('land-prob', CONFIG.LAND_PROB_INIT);
-            const islandBias = this.getSettingValue('island-bias', CONFIG.ISLAND_BIAS);
-            const smoothSteps = this.getSettingValue('smooth-steps', CONFIG.SMOOTH_STEPS);
+            const width = CONFIG.GRID_W;
+            const height = CONFIG.GRID_H;
+            const landProb = CONFIG.LAND_PROB_INIT;
+            const islandBias = CONFIG.ISLAND_BIAS;
+            const smoothSteps = CONFIG.SMOOTH_STEPS;
 
-            console.log(`World params: ${width}x${height}, landProb: ${landProb}, islandBias: ${islandBias}, smoothSteps: ${smoothSteps}`);
             this.updateProgress(30);
             await this.sleep(50);
 
-            console.log('Generating world mask...');
             const worldMask = WorldModule.generateProceduralWorld(width, height, landProb, islandBias, smoothSteps);
-            console.log('World mask generated');
             this.updateProgress(50);
             await this.sleep(50);
 
-            console.log('Creating world object...');
             const world = new WorldModule.World(worldMask);
-            console.log(`World created with ${world.communities.length} communities`);
             this.updateProgress(70);
             await this.sleep(50);
 
-            console.log('Creating simulation...');
             const seedCount = this.seedLanguageCount || CONFIG.STARTER_WORDS.length;
             this.simulation = new SimulationModule.LanguageEvolutionSimulation(world, seedCount);
-            console.log(`Simulation created with ${this.simulation.languages.size} languages`);
             this.updateProgress(85);
             await this.sleep(50);
 
-            console.log('Creating renderer...');
+            this.hideLanguagePanel();
+            this.renderer?.dispose();
             this.renderer = new VisualizationModule.LanguageRenderer(this.canvas, world, this.simulation);
+            this.renderer.mapMode = this.mapModeSelect.value;
+            this.renderer.vocabularyWord = this.vocabularySelect.value;
 
             // Ensure canvas is properly sized
             this.handleResize();
-            console.log('Canvas resized');
             this.updateProgress(95);
             await this.sleep(50);
 
-            console.log('Drawing initial state...');
-            this.renderer.draw();
-            console.log('Initial draw complete');
             this.updateProgress(100);
             await this.sleep(50);
 
             // Update UI
-            console.log('Updating UI...');
             this.updateMapModeUI();
             this.updateUI();
 
             // Hide loading screen
-            console.log('Hiding loading screen...');
             this.hideLoading();
-            console.log('World generation complete!');
 
         } catch (error) {
             console.error('Failed to generate world:', error);
@@ -311,6 +275,7 @@ class LanguageEvolutionApp {
             // Create new simulation with same world and seed count
             const seedCount = this.seedLanguageCount || CONFIG.STARTER_WORDS.length;
             this.simulation = new SimulationModule.LanguageEvolutionSimulation(this.simulation.world, seedCount);
+            this.hideLanguagePanel();
             this.renderer.simulation = this.simulation;
 
             this.renderer.draw();
@@ -336,19 +301,17 @@ class LanguageEvolutionApp {
         if (!this.simulation || this.isRunning) return;
 
         this.isRunning = true;
-        this.playPauseBtn.textContent = '⏸️ Pause';
+        this.playPauseBtn.textContent = 'Pause';
         this.playPauseBtn.classList.remove('paused');
         this.playPauseBtn.classList.add('playing');
 
         this.lastFrameTime = performance.now();
         this.animationLoop();
-
-        console.log('Simulation started');
     }
 
     pauseSimulation() {
         this.isRunning = false;
-        this.playPauseBtn.textContent = '▶️ Play';
+        this.playPauseBtn.textContent = 'Play';
         this.playPauseBtn.classList.remove('playing');
         this.playPauseBtn.classList.add('paused');
 
@@ -356,8 +319,6 @@ class LanguageEvolutionApp {
             cancelAnimationFrame(this.animationId);
             this.animationId = null;
         }
-
-        console.log('Simulation paused');
     }
 
     animationLoop(currentTime = performance.now()) {
@@ -415,8 +376,7 @@ class LanguageEvolutionApp {
         this.languageCount.textContent = `Languages: ${stats.languages}`;
         this.communityCount.textContent = `Communities: ${stats.speakingCommunities}/${stats.totalCommunities}`;
 
-        // Update statistics panel if visible
-        this.updateStatsPanel(stats);
+        if (!this.statsPanel.classList.contains('hidden')) this.updateStatsPanel(stats);
     }
 
     updateStatsPanel(stats) {
@@ -437,8 +397,9 @@ class LanguageEvolutionApp {
         }
 
         if (sampleWords && this.simulation.languages.size > 0) {
-            const languages = Array.from(this.simulation.languages.values());
-            const sampleLang = languages[Math.floor(Math.random() * languages.length)];
+            // Keep examples readable while the simulation advances.
+            const sampleLang = stats.topLanguages?.[0]?.language ?? this.simulation.languages.values().next().value;
+            document.querySelector('#sample-words h4').textContent = `Sample Words · ${sampleLang.name}`;
             const sampleWordEntries = Array.from(sampleLang.lexicon.entries()).slice(0, 5);
 
             sampleWords.innerHTML = '';
@@ -538,6 +499,7 @@ class LanguageEvolutionApp {
     }
 
     showLanguagePanel() {
+        if (!this.statsPanel.classList.contains('hidden')) this.toggleStatsPanel();
         this.languagePanel.classList.remove('hidden');
     }
 
@@ -563,7 +525,12 @@ class LanguageEvolutionApp {
     }
 
     toggleStatsPanel() {
-        this.statsPanel.classList.toggle('hidden');
+        const hidden = this.statsPanel.classList.toggle('hidden');
+        this.statsBtn.setAttribute('aria-expanded', String(!hidden));
+        if (!hidden) {
+            this.hideLanguagePanel();
+            this.updateUI();
+        }
     }
 
     loadCurrentSettings() {
@@ -591,6 +558,7 @@ class LanguageEvolutionApp {
     }
 
     applySettings() {
+        if (![...this.settingsModal.querySelectorAll('input')].every(input => input.reportValidity())) return;
         try {
             // Update CONFIG values
             CONFIG.GRID_W = parseInt(document.getElementById('grid-width').value);
@@ -616,8 +584,6 @@ class LanguageEvolutionApp {
                 this.renderer.draw();
             }
 
-            console.log('Settings applied');
-
         } catch (error) {
             console.error('Failed to apply settings:', error);
             this.showError('Failed to apply settings');
@@ -628,22 +594,13 @@ class LanguageEvolutionApp {
         CONFIG.reset();
         this.simulationSpeed = CONFIG.DEFAULT_FPS;
         this.loadCurrentSettings();
-        console.log('Settings reset to defaults');
-    }
-
-    getSettingValue(id, defaultValue) {
-        const element = document.getElementById(id);
-        if (element) {
-            return element.type === 'checkbox' ? element.checked :
-                   element.type === 'number' ? parseInt(element.value) :
-                   parseFloat(element.value);
-        }
-        return defaultValue;
     }
 
     handleKeyboard(event) {
-        // Don't handle keys when typing in inputs
-        if (event.target.tagName === 'INPUT' || event.target.tagName === 'TEXTAREA') {
+        if (!this.loadingScreen.classList.contains('hidden') ||
+            event.target.matches('input, textarea, select') ||
+            (event.target.matches('button') && event.code === 'Space') ||
+            document.querySelector('.modal:not(.hidden)')) {
             return;
         }
 
@@ -672,11 +629,9 @@ class LanguageEvolutionApp {
             case 'KeyV':
                 event.preventDefault();
                 if (this.renderer) {
-                    this.renderer.cycleVocabularyWord();
-                    this.vocabularySelect.value = this.renderer.vocabularyWord;
-                    if (this.renderer.mapMode === VisualizationModule.MapMode.VOCABULARY_ITEM) {
-                        this.renderer.draw();
-                    }
+                    const select = this.vocabularySelect;
+                    select.selectedIndex = (select.selectedIndex + 1) % select.options.length;
+                    this.setVocabularyWord(select.value);
                 }
                 break;
             case 'KeyS':

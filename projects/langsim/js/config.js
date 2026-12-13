@@ -4,8 +4,8 @@
 
 class CONFIG {
     // World generation
-    static GRID_W = 60;
-    static GRID_H = 60;
+    static GRID_W = 50;
+    static GRID_H = 40;
     static LAND_PROB_INIT = 0.08;  // increased for more interesting terrain
     static ISLAND_BIAS = 0.5;      // reduced for more varied landmass distribution
     static SMOOTH_STEPS = 4;       // reduced for more complex coastlines
@@ -213,8 +213,8 @@ class CONFIG {
      */
     static reset() {
         // Reset to original values - this would need to be updated if defaults change
-        this.GRID_W = 60;
-        this.GRID_H = 60;
+        this.GRID_W = 50;
+        this.GRID_H = 40;
         this.LAND_PROB_INIT = 0.08;
         this.ISLAND_BIAS = 0.5;
         this.SMOOTH_STEPS = 4;

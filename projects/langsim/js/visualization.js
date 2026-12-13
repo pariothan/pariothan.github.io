@@ -173,7 +173,7 @@ class LanguageRenderer {
 
         // Map mode state
         this.currentMapMode = MapMode.LANGUAGE_NAME;
-        this.currentVocabularyWord = "water";
+        this.currentVocabularyWord = "tree";
 
         // Calculate cell size (use display size, not actual canvas size)
         const displayWidth = this.displayWidth;
@@ -185,11 +185,14 @@ class LanguageRenderer {
         this.fontSize = Math.max(CONFIG.MIN_FONT_PX,
             Math.min(CONFIG.MAX_FONT_PX, Math.round(Math.min(this.cellWidth, this.cellHeight) * 0.7)));
 
-        // Click handler
-        this.canvas.addEventListener('click', (e) => this._onCanvasClick(e));
+        this.events = new AbortController();
+        const { signal } = this.events;
+        this.canvas.addEventListener('click', (e) => this._onCanvasClick(e), { signal });
+        this.canvas.addEventListener('resize', () => this._onResize(), { signal });
+    }
 
-        // Resize handler
-        this.canvas.addEventListener('resize', () => this._onResize());
+    dispose() {
+        this.events.abort();
     }
 
     _onResize() {
@@ -252,18 +255,6 @@ class LanguageRenderer {
 
         console.log(`Map Mode: ${modeDescriptions[this.currentMapMode]}`);
         return this.currentMapMode;
-    }
-
-    cycleVocabularyWord() {
-        const commonWords = ["water", "fire", "tree", "stone", "fish", "bird", "sun", "moon", "hand", "head"];
-        const currentIndex = commonWords.indexOf(this.currentVocabularyWord);
-        this.currentVocabularyWord = commonWords[(currentIndex + 1) % commonWords.length];
-
-        console.log(`Vocabulary word: ${this.currentVocabularyWord}`);
-        if (this.currentMapMode === MapMode.VOCABULARY_ITEM) {
-            console.log(`Map Mode: Vocabulary: ${this.currentVocabularyWord}`);
-        }
-        return this.currentVocabularyWord;
     }
 
     _shouldShowText(x, y, languageId) {
@@ -401,7 +392,8 @@ class LanguageRenderer {
 
         // Prepare high-DPI canvas
         this.ctx.setTransform(1, 0, 0, 1, 0, 0);
-        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        this.ctx.fillStyle = '#0a0f14';
+        this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
         this.ctx.setTransform(this.pixelRatio, 0, 0, this.pixelRatio, 0, 0);
 
         this.ctx.textAlign = 'center';
@@ -450,21 +442,20 @@ class LanguageRenderer {
         const languageDisplayInfo = new Map();
         const labelData = new Map();
 
+        // Share device-pixel boundaries so fractional cell sizes don't leave seams.
+        const snap = n => Math.round(n * this.pixelRatio) / this.pixelRatio;
+        const edgesX = Array.from({ length: W + 1 }, (_, x) => snap(x * cw));
+        const edgesY = Array.from({ length: H + 1 }, (_, y) => snap(y * ch));
+
         // Draw communities and gather label anchors
         for (let y = 0; y < H; y++) {
             for (let x = 0; x < W; x++) {
                 const community = this.world.getCommunityAt(x, y);
-                const x0 = x * cw;
-                const y0 = y * ch;
+                if (!community) continue;
+                const x0 = edgesX[x];
+                const y0 = edgesY[y];
 
-                if (!community) {
-                    const waterColor = this._getWaterColor(x, y);
-                    this.ctx.fillStyle = rgbToHex(waterColor);
-                    this.ctx.fillRect(x0, y0, cw, ch);
-                    continue;
-                }
-
-                let rgb = [30, 30, 30];
+                let rgb;
                 let displayText = "";
 
                 if (community.languageId >= 0) {
@@ -543,10 +534,8 @@ class LanguageRenderer {
                     }
                 }
 
-                rgb = this._lightenLandColor(rgb);
-
-                this.ctx.fillStyle = rgbToHex(rgb);
-                this.ctx.fillRect(x0, y0, cw, ch);
+                this.ctx.fillStyle = rgb ? rgbToHex(this._lightenLandColor(rgb)) : '#37434c';
+                this.ctx.fillRect(x0, y0, edgesX[x + 1] - x0, edgesY[y + 1] - y0);
             }
         }
 
@@ -782,8 +771,8 @@ class LanguageRenderer {
         const cw = this.cellWidth;
         const ch = this.cellHeight;
 
-        this.ctx.strokeStyle = "#000000";
-        this.ctx.lineWidth = 2;
+        this.ctx.strokeStyle = "#0a0f14";
+        this.ctx.lineWidth = Math.min(2, cw / 5, ch / 5);
 
         const shouldDrawBoundary = (community1, community2) => {
             if (community1.languageId === community2.languageId) {
@@ -811,6 +800,18 @@ class LanguageRenderer {
                 if (!community || community.languageId < 0) continue;
 
                 const rightNeighbor = this.world.getCommunityAt(x + 1, y);
+                // A neighboring cell without a language won't draw its own border.
+                const left = this.world.getCommunityAt(x - 1, y);
+                if (left && left.languageId < 0) {
+                    this.ctx.moveTo(x * cw, y * ch);
+                    this.ctx.lineTo(x * cw, (y + 1) * ch);
+                }
+                const above = this.world.getCommunityAt(x, y - 1);
+                if (above && above.languageId < 0) {
+                    this.ctx.moveTo(x * cw, y * ch);
+                    this.ctx.lineTo((x + 1) * cw, y * ch);
+                }
+
                 if (rightNeighbor && shouldDrawBoundary(community, rightNeighbor)) {
                     const lineX = (x + 1) * cw;
                     this.ctx.moveTo(lineX, y * ch);
@@ -827,10 +828,6 @@ class LanguageRenderer {
         }
 
         this.ctx.stroke();
-    }
-
-    _getWaterColor() {
-        return [0, 0, 0];
     }
 
     _lightenLandColor(rgb) {

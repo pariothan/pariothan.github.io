@@ -159,8 +159,10 @@ body::before {
 #chessboard {
     --board-cols: 8;
     --board-rows: 8;
-    width: min(70vw, 520px);
-    aspect-ratio: 1 / 1;
+    width: min(100%, 520px);
+    margin-inline: auto;
+    container-type: inline-size;
+    aspect-ratio: var(--board-cols) / var(--board-rows);
     display: grid;
     grid-template-columns: repeat(var(--board-cols), minmax(0, 1fr));
     grid-template-rows: repeat(var(--board-rows), minmax(0, 1fr));
@@ -208,7 +210,7 @@ body::before {
 }
 
 .piece {
-    font-size: clamp(2.4rem, 5vw, 3.4rem);
+    font-size: min(3.4rem, calc(90cqw / var(--board-cols)));
     cursor: grab;
     user-select: none;
     -webkit-user-drag: element;
@@ -650,16 +652,25 @@ body::before {
 @media (max-width: 1080px) {
     body { padding: 16px; }
     .lcars-main { border-radius: 12px; }
-    .lcars-core { grid-template-columns: 1fr; }
-    #chessboard { width: min(88vw, 520px); }
+    .lcars-core { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 620px) {
-    .lcars-main { padding: 16px; }
-    .lcars-header { flex-direction: column; gap: 10px; align-items: flex-start; }
-    .lcars-status { flex-direction: column; gap: 6px; align-items: flex-start; }
-    .lcars-controls { flex-direction: column; }
-    .lcars-panel__body { padding: 14px; }
+    body { padding: 8px; }
+    .lcars-main { padding: 12px; gap: 12px; }
+    .lcars-core { gap: 12px; }
+    .lcars-controls {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .lcars-btn { min-height: 44px; padding: 8px 4px; letter-spacing: 0.08em; }
+    .lcars-panel__body { padding: 12px; }
+    .board-wrapper { padding: 5px; }
+    .board-surface { padding: 0; }
+    .lcars-alert:empty { display: none; }
+    .modal { padding: 10px; }
+    .modal-content { padding: 16px; }
     .promotion-pieces { grid-template-columns: repeat(2, 1fr); }
 }
 

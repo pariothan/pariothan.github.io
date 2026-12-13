@@ -688,7 +688,7 @@ class Language {
     }
 
     _generateInitialLexicon() {
-        const meanings = VocabularyModule.getVocabularySubset(120);
+        const meanings = VocabularyModule.getVocabularySubset();
         for (const meaning of meanings) {
             const wordForm = this._generateWord();
             const repaired = this._enforcePhonotactics(wordForm);

@@ -6,8 +6,6 @@ import { DotCreationPanel } from './components/DotCreationPanel';
 import { Atom } from 'lucide-react';
 
 function App() {
-  console.log('App rendering');
-  
   const {
     simulationState,
     updateSettings,
@@ -28,13 +26,13 @@ function App() {
     <div className="min-h-screen bg-parchment text-ink">
       {/* Header */}
       <header className="bg-manuscript shadow-lg border-b-2 border-gold">
-        <div className="max-w-7xl mx-auto px-4 py-6">
+        <div className="max-w-7xl mx-auto px-4 py-4 sm:py-6">
           <div className="flex items-center gap-3">
-            <div className="p-3 bg-gold rounded border-2 border-manuscript">
+            <div className="hidden sm:block p-3 bg-gold rounded border-2 border-manuscript">
               <Atom size={32} className="text-manuscript" />
             </div>
             <div>
-              <h1 className="text-4xl font-cinzel font-semibold text-parchment">
+              <h1 className="text-xl sm:text-3xl lg:text-4xl text-balance font-cinzel font-semibold text-parchment">
                 PHILOSOPHIÆ NATURALIS PRINCIPIA MATHEMATICA
               </h1>
             </div>
@@ -43,38 +41,32 @@ function App() {
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 py-8 animate-fadeIn">
-        <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
+      <main className="max-w-7xl mx-auto px-4 py-4 sm:py-8 animate-fadeIn">
+        <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-8">
           {/* Simulation Canvas */}
-          <div className="xl:col-span-2">
-            <div className="gold-glow rounded-lg">
+          <div className="min-w-0 xl:col-span-2">
+            <div className="gold-glow rounded-lg mx-auto max-w-[800px]">
               <SimulationCanvas
                 simulationState={simulationState}
                 onCameraUpdate={updateCamera}
-                onCanvasClick={addParticleAtPosition}
+                onCanvasClick={(x, y) => addParticleAtPosition(x, y, clickModeMass)}
                 isClickModeActive={isClickModeActive}
                 showEllipsoid={showEllipsoid}
                 showParticles={showParticles}
               />
             </div>
-            
-            {/* Canvas Info */}
-            <div className="mt-4 text-center text-ink-fade">
-              {simulationState.settings.is3D && (
-                <p className="text-xs mt-1 font-crimson italic">
-                  Drag mouse to rotate camera and scroll to zoom in 3D mode
-                </p>
-              )}
-              {isClickModeActive && (
-                <p className="text-xs mt-1 text-gold font-crimson">
-                  Click anywhere on canvas to place particles with mass {clickModeMass.toFixed(1)}
-                </p>
-              )}
-            </div>
+
+            {(isClickModeActive || simulationState.settings.is3D) && (
+              <p className="mt-3 text-center text-sm text-ink font-crimson italic">
+                {isClickModeActive
+                  ? `Tap the canvas to place a particle of mass ${clickModeMass.toFixed(1)}`
+                  : 'Drag to rotate the view. Use a scroll wheel to zoom.'}
+              </p>
+            )}
           </div>
 
           {/* Control Panels */}
-          <div className="xl:col-span-1">
+          <div className="min-w-0 xl:col-span-1">
             <div className="space-y-6">
               <ControlPanel
                 settings={simulationState.settings}
@@ -87,7 +79,7 @@ function App() {
                 onToggleParticles={toggleParticles}
                 showParticles={showParticles}
               />
-              
+
               <DotCreationPanel
                 onBatchSpawn={(count, mass) => addParticles(count, mass)}
                 onToggleClickMode={(enabled, mass) => toggleClickMode(enabled, mass)}

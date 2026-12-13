@@ -58,33 +58,27 @@ export class PhysicsEngine {
       if (particle.position.x - radius < centerX - half) {
         particle.position.x = centerX - half + radius;
         particle.velocity.x *= -damping;
-        console.log(`X- collision: vel before=${particle.velocity.x / -damping}, after=${particle.velocity.x}, damping=${damping}`);
       } else if (particle.position.x + radius > centerX + half) {
         particle.position.x = centerX + half - radius;
         particle.velocity.x *= -damping;
-        console.log(`X+ collision: vel before=${particle.velocity.x / -damping}, after=${particle.velocity.x}, damping=${damping}`);
       }
       
       // Y boundaries  
       if (particle.position.y - radius < centerY - half) {
         particle.position.y = centerY - half + radius;
         particle.velocity.y *= -damping;
-        console.log(`Y- collision: vel before=${particle.velocity.y / -damping}, after=${particle.velocity.y}, damping=${damping}`);
       } else if (particle.position.y + radius > centerY + half) {
         particle.position.y = centerY + half - radius;
         particle.velocity.y *= -damping;
-        console.log(`Y+ collision: vel before=${particle.velocity.y / -damping}, after=${particle.velocity.y}, damping=${damping}`);
       }
       
       // Z boundaries
       if (particle.position.z - radius < centerZ - half) {
         particle.position.z = centerZ - half + radius;
         particle.velocity.z *= -damping;
-        console.log(`Z- collision: vel before=${particle.velocity.z / -damping}, after=${particle.velocity.z}, damping=${damping}`);
       } else if (particle.position.z + radius > centerZ + half) {
         particle.position.z = centerZ + half - radius;
         particle.velocity.z *= -damping;
-        console.log(`Z+ collision: vel before=${particle.velocity.z / -damping}, after=${particle.velocity.z}, damping=${damping}`);
       }
     } else {
       // 2D mode boundaries (legacy)
@@ -92,22 +86,18 @@ export class PhysicsEngine {
       if (particle.position.x - radius < 2) {
         particle.position.x = radius + 2;
         particle.velocity.x *= -damping;
-        console.log(`2D X- collision: vel before=${particle.velocity.x / -damping}, after=${particle.velocity.x}, damping=${damping}`);
       } else if (particle.position.x + radius > canvasWidth - 2) {
         particle.position.x = canvasWidth - radius - 2;
         particle.velocity.x *= -damping;
-        console.log(`2D X+ collision: vel before=${particle.velocity.x / -damping}, after=${particle.velocity.x}, damping=${damping}`);
       }
       
       // Y boundaries
       if (particle.position.y - radius < 2) {
         particle.position.y = radius + 2;
         particle.velocity.y *= -damping;
-        console.log(`2D Y- collision: vel before=${particle.velocity.y / -damping}, after=${particle.velocity.y}, damping=${damping}`);
       } else if (particle.position.y + radius > canvasHeight - 2) {
         particle.position.y = canvasHeight - radius - 2;
         particle.velocity.y *= -damping;
-        console.log(`2D Y+ collision: vel before=${particle.velocity.y / -damping}, after=${particle.velocity.y}, damping=${damping}`);
       }
     }
   }

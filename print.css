@@ -18,6 +18,10 @@ body {
 }
 
 /* --- Hide everything that isn't the CV (or the blog post, on a post page) --- */
+.skip-link,
+.term-popover,
+.post-nav,
+.print-cv,
 .top,
 .sidebar,
 #me,
@@ -26,6 +30,7 @@ body {
   display: none !important;
 }
 
+#cv[hidden],
 #cv {
   display: block !important;
 }
@@ -78,7 +83,7 @@ h1,
 /* section names */
 #cv article > h2,
 #cv .entry > h2 {
-  margin: 16pt 0 8pt !important;
+  margin: 11pt 0 6pt !important;
   padding-bottom: 4pt !important;
   border-bottom: 2px solid #000 !important;
   font-size: 13pt !important;
@@ -98,13 +103,28 @@ li {
   margin-bottom: 4pt !important;
 }
 
+li::marker { color: #000 !important; }
+
 ul {
   margin: 2pt 0 4pt 1.4em !important;
 }
 
 .entry {
-  padding: 6pt 0 !important;
+  padding: 4pt 0 !important;
   border-top: none !important;
+  break-inside: avoid;
+}
+
+.cv-date {
+  font: inherit !important;
+  font-weight: 400 !important;
+}
+
+#cv .page-title { display: block; }
+#cv h3 { flex-direction: row; }
+#cv h3, #cv h3 + p { break-after: avoid; }
+
+.post-body img {
   break-inside: avoid;
 }
 

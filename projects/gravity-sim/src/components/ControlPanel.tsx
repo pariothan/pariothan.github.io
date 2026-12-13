@@ -46,7 +46,7 @@ export function ControlPanel({
   return (
     <div className="bg-manuscript p-6 rounded-lg shadow-xl space-y-6 border-2 border-gold">
       {/* Main Controls */}
-      <div className="flex flex-wrap gap-3">
+      <div className="grid grid-cols-2 gap-2 text-sm sm:flex sm:flex-wrap sm:gap-3 sm:text-base">
         <button
           onClick={togglePlayPause}
           className="flex items-center gap-2 px-4 py-2 bg-gold hover:bg-copper text-manuscript rounded border border-manuscript transition-colors"

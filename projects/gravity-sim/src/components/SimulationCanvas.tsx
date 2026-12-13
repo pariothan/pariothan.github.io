@@ -5,7 +5,7 @@ import { Renderer } from '../utils/renderer';
 interface SimulationCanvasProps {
   simulationState: SimulationState;
   onCameraUpdate: (camera: Partial<SimulationState['camera']>) => void;
-  onCanvasClick?: (x: number, y: number, mass: number) => void;
+  onCanvasClick?: (x: number, y: number) => void;
   isClickModeActive?: boolean;
   showEllipsoid?: boolean;
   showParticles?: boolean;
@@ -21,8 +21,8 @@ export function SimulationCanvas({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rendererRef = useRef<Renderer | null>(null);
   const isDraggingRef = useRef(false);
-  const lastMousePosRef = useRef({ x: 0, y: 0 });
-  const frameCounterRef = useRef(0);
+  const lastPointerPosRef = useRef({ x: 0, y: 0 });
+  const { internalWidth, internalHeight } = simulationState.canvas;
 
   const handleCanvasClick = useCallback((e: React.MouseEvent) => {
     if (!isClickModeActive || !onCanvasClick || isDraggingRef.current) return;
@@ -31,31 +31,28 @@ export function SimulationCanvas({
     if (!canvas) return;
 
     const rect = canvas.getBoundingClientRect();
-    const scaleX = canvas.width / rect.width;
-    const scaleY = canvas.height / rect.height;
+    // Pointer positions are in CSS pixels. The backing store also includes devicePixelRatio.
+    const scaleX = internalWidth / rect.width;
+    const scaleY = internalHeight / rect.height;
     const x = (e.clientX - rect.left) * scaleX;
     const y = (e.clientY - rect.top) * scaleY;
     
-    onCanvasClick(x, y, 10); // Default mass for click mode
-  }, [isClickModeActive, onCanvasClick]);
+    onCanvasClick(x, y);
+  }, [isClickModeActive, onCanvasClick, internalWidth, internalHeight]);
 
-  const handleMouseDown = useCallback((e: React.MouseEvent) => {
-    if (!simulationState.settings.is3D) return;
-    
+  const handlePointerDown = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (!e.isPrimary || e.button !== 0 || !simulationState.settings.is3D || isClickModeActive) return;
+
+    e.currentTarget.setPointerCapture(e.pointerId);
     isDraggingRef.current = true;
-    lastMousePosRef.current = { x: e.clientX, y: e.clientY };
-  }, [simulationState.settings.is3D]);
+    lastPointerPosRef.current = { x: e.clientX, y: e.clientY };
+  }, [simulationState.settings.is3D, isClickModeActive]);
 
-  const handleMouseClick = useCallback((e: React.MouseEvent) => {
-    if (isDraggingRef.current) return; // Don't place dots if we were dragging
-    handleCanvasClick(e);
-  }, [handleCanvasClick]);
+  const handlePointerMove = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (!e.isPrimary || !isDraggingRef.current || !simulationState.settings.is3D) return;
 
-  const handleMouseMove = useCallback((e: React.MouseEvent) => {
-    if (!isDraggingRef.current || !simulationState.settings.is3D) return;
-
-    const deltaX = e.clientX - lastMousePosRef.current.x;
-    const deltaY = e.clientY - lastMousePosRef.current.y;
+    const deltaX = e.clientX - lastPointerPosRef.current.x;
+    const deltaY = e.clientY - lastPointerPosRef.current.y;
 
     const sensitivity = 0.005;
     const newRotationX = simulationState.camera.rotation.x + deltaY * sensitivity;
@@ -68,11 +65,11 @@ export function SimulationCanvas({
       }
     });
 
-    lastMousePosRef.current = { x: e.clientX, y: e.clientY };
+    lastPointerPosRef.current = { x: e.clientX, y: e.clientY };
   }, [simulationState.camera.rotation, simulationState.settings.is3D, onCameraUpdate]);
 
-  const handleMouseUp = useCallback(() => {
-    isDraggingRef.current = false;
+  const handlePointerUp = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (e.isPrimary) isDraggingRef.current = false;
   }, []);
 
   const handleWheel = useCallback((e: WheelEvent) => {
@@ -107,36 +104,27 @@ export function SimulationCanvas({
 
     // Set high DPI canvas
     const dpr = window.devicePixelRatio || 1;
-    const displayWidth = 800;
-    const displayHeight = 600;
-
-    canvas.width = displayWidth * dpr;
-    canvas.height = displayHeight * dpr;
+    canvas.width = internalWidth * dpr;
+    canvas.height = internalHeight * dpr;
     ctx.scale(dpr, dpr);
+  }, [internalWidth, internalHeight]);
 
-    canvas.style.width = displayWidth + 'px';
-    canvas.style.height = displayHeight + 'px';
-
-    rendererRef.current = new Renderer(ctx, simulationState.camera);
+  // Camera changes don't require resetting the drawing buffer.
+  useEffect(() => {
+    const ctx = canvasRef.current?.getContext('2d');
+    if (ctx) rendererRef.current = new Renderer(ctx, simulationState.camera);
   }, [simulationState.camera]);
 
-  // Render loop
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas || !rendererRef.current) return;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    // Update renderer camera
-    rendererRef.current = new Renderer(ctx, simulationState.camera);
+    const ctx = canvasRef.current?.getContext('2d');
+    if (!ctx || !rendererRef.current) return;
 
     // Clear canvas
     rendererRef.current.clear();
 
     // Set background
     ctx.fillStyle = '#0f172a';
-    ctx.fillRect(0, 0, 800, 600);
+    ctx.fillRect(0, 0, internalWidth, internalHeight);
 
     // Draw 3D grid if in 3D mode
     if (simulationState.settings.is3D) {
@@ -144,7 +132,7 @@ export function SimulationCanvas({
     }
 
     // Sort particles by depth for proper rendering in 3D
-    let sortedParticles = [...simulationState.particles];
+    const sortedParticles = simulationState.settings.is3D ? [...simulationState.particles] : simulationState.particles;
     if (simulationState.settings.is3D) {
       sortedParticles.sort((a, b) => {
         const depthA = rendererRef.current!.calculateDepth(a.position);
@@ -200,11 +188,10 @@ export function SimulationCanvas({
     }
 
     // Draw mass ellipsoid if available and in 3D mode (always draw last computed to avoid flicker)
-    frameCounterRef.current++;
     if (simulationState.massEllipsoid && simulationState.settings.is3D && showEllipsoid) {
       rendererRef.current!.drawMassEllipsoid(simulationState.massEllipsoid, simulationState.settings.is3D);
     }
-  }, [simulationState, showEllipsoid, showParticles]);
+  }, [simulationState, showEllipsoid, showParticles, internalWidth, internalHeight]);
 
   return (
     <div className="relative bg-gray-900 rounded-lg overflow-hidden shadow-xl">
@@ -219,27 +206,15 @@ export function SimulationCanvas({
               ? 'cursor-grab active:cursor-grabbing'
               : 'cursor-default'
         }`}
-        onMouseDown={handleMouseDown}
-        onMouseMove={handleMouseMove}
-        onMouseUp={handleMouseUp}
-        onMouseLeave={handleMouseUp}
-        onClick={handleMouseClick}
-        style={{ width: '800px', height: '600px', display: 'block' }}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onLostPointerCapture={handlePointerUp}
+        onClick={handleCanvasClick}
+        style={{
+          width: '100%', height: 'auto', display: 'block',
+          touchAction: simulationState.settings.is3D && !isClickModeActive ? 'none' : 'auto'
+        }}
       />
-      
-      {isClickModeActive && (
-        <div className="absolute top-4 left-4 bg-blue-600 bg-opacity-90 text-white px-3 py-2 rounded text-sm">
-          <div className="font-medium">Click Mode Active</div>
-          <div className="text-xs text-blue-200">Click to place particles</div>
-        </div>
-      )}
-      
-      {simulationState.settings.is3D && !isClickModeActive && (
-        <div className="absolute top-4 right-4 bg-black bg-opacity-50 text-white px-3 py-2 rounded text-sm">
-          <div>3D Mode Active</div>
-          <div className="text-xs text-gray-300">Drag to rotate • Scroll to zoom</div>
-        </div>
-      )}
     </div>
   );
 }

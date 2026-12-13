@@ -40,26 +40,77 @@
     />
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="style.css?v=9" />
-    <link rel="stylesheet" href="print.css?v=9" media="print" />
+    <link rel="stylesheet" href="style.css?v=8f948780a4" />
+    <link rel="stylesheet" href="print.css?v=35875097bd" media="print" />
   </head>
   <body>
+    <a class="skip-link" href="#content">Skip to content</a>
     <div class="site">
       <header class="top">
         <img src="./assets/images/headshot.webp" alt="Samuel Lederer headshot" class="headshot" width="300" height="347" />
         <div>
-          <h1 class="site-name"><span class="kanji" aria-hidden="true">颯</span>Samuel Lederer <em>(he/him)</em></h1>
-          <p class="tagline">If you seek info on me this is a place</p>
+          <h1 class="site-name"><span class="kanji" aria-hidden="true">颯</span>Samuel Lederer</h1>
+          <p class="pronouns">(he/him)</p>
+          <p class="tagline">If you seek info on me <span>this is a place</span></p>
         </div>
       </header>
+
+      <aside class="sidebar" aria-label="Sidebar">
+        <div class="nav-section panel">
+          <div class="nav-separator">NAVIGATION</div>
+
+          <nav class="button-frame" aria-label="Section navigation">
+            <a class="navbtn" href="#me">ME</a>
+            <a class="navbtn" href="#projects">PROJECTS</a>
+            <a class="navbtn" href="#cv">CV</a>
+            <a class="navbtn" href="#blog">BLOG</a>
+          </nav>
+        </div>
+
+        <div class="tree-section panel">
+          <canvas class="tree-canvas" role="img" aria-label="A prosodic tree showing how words break down into feet, syllables, moras and tones"></canvas>
+        </div>
+
+        <div class="links-section panel">
+          <div class="links-separator">LINKS/CONTACT</div>
+
+          <nav class="links-frame" aria-label="External links">
+            <a href="https://github.com/pariothan" target="_blank" rel="noopener noreferrer" class="linkbtn">
+              GITHUB
+            </a>
+            <a href="https://www.linkedin.com/in/lederersamuel/" target="_blank" rel="noopener noreferrer" class="linkbtn">
+              LINKEDIN
+            </a>
+            <a href="mailto:slederer+website@pm.me" class="linkbtn">
+              EMAIL
+            </a>
+            <button type="button" class="linkbtn" id="personal-website-link" aria-live="polite">
+              WEBSITE
+            </button>
+          </nav>
+        </div>
+      </aside>
 
       <main id="content" class="page" tabindex="-1">
 
         <!-- The home page (ME) shows this, the projects and the blog list, one under the other.
              PROJECTS and BLOG show their own section alone, and CV is a page of its own. script.js does the switching. -->
         <section id="me" class="view panel">
-          <!-- The hello goes here. Until it's written, the panel is left as empty space.
-               A heading goes in <div class="page-title"><h2>…</h2></div>, and the text in <p>…</p> after it. -->
+          <!-- The intro. Abbreviations go in <abbr>, and each one gets a line in the key underneath. -->
+          <div class="intro">
+            <h2 class="ipa">wʌtsʌp</h2>
+            <div>
+              <p>I'm a current <abbr title="Computational Linguistics">CL</abbr> <abbr title="Master of Science">MS</abbr> student at <abbr title="University of Washington">UW</abbr>.
+                <span>Literally, that means I do</span></p>
+              <p class="said">linguistics with a computer</p>
+              <p>Can you form a coherent image of me?</p>
+              
+            </div>
+          </div>
+          
+         
+          <p class="ask"></p>
+          <p class="key"><span><b>CL</b> computational linguistics</span><span><b>MS</b> master of science</span><span><b>UW</b> University of Washington</span></p>
         </section>
 
         <section id="projects" class="view panel">
@@ -71,35 +122,41 @@
             <section class="entry">
               <div class="with-picture">
                 <div class="with-picture-text">
+                  <h3><a href="./projects/treditor/" target="_blank" rel="noopener noreferrer">Treditor</a></h3>
                   <div class="tags">
                     <span class="tag">JavaScript</span>
                     <span class="tag">Syntax</span>
                     <span class="tag">Semantics</span>
                     <span class="tag">Linguistics</span>
                   </div>
-                  <h3><a href="./projects/treditor/" target="_blank" rel="noopener noreferrer">Treditor</a></h3>
-                  <!-- the description of Treditor goes here, in a <p>…</p> -->
+                  <p>I will die on the hill that our current methods for making syntax trees are not good enough. I once brought this up in class and was informed that we can type them with brackets. Unfortunately that's not what I meant. I was going for something more like this.</p>
                 </div>
-                <img src="./assets/images/treditor.svg" alt="A syntax tree for 'what did Lee see' with a movement arrow, drawn in Treditor's style" class="picture picture--drawn" width="560" height="420" loading="lazy" />
+                <a class="project-preview" href="./projects/treditor/" target="_blank" rel="noopener noreferrer" tabindex="-1">
+                  <img src="./assets/images/treditor.svg" alt="A syntax tree for 'what did Lee see' with a movement arrow, drawn in Treditor's style" class="picture" width="560" height="420" loading="lazy" />
+                </a>
               </div>
             </section>
 
             <section class="entry">
               <div class="with-picture">
                 <div class="with-picture-text">
+                  <h3><a href="./projects/langsim/" target="_blank" rel="noopener noreferrer">Language Evolution Simulator</a></h3>
                   <div class="tags">
                     <span class="tag">JavaScript</span>
                     <span class="tag">Simulation</span>
                     <span class="tag">Linguistics</span>
                   </div>
-                  <h3><a href="./projects/langsim/" target="_blank" rel="noopener noreferrer">Language Evolution Simulator</a></h3>
-                  <p>A very early prototype of a simulator intended to use community dynamics to model language usage and evolution. Language historians / historical linguists have lots of theories about how language particularly changes over time, but without a time machine our "observational" data is limited to what happened to be written down. That's limiting for like, a number of reasons that you probably don't need me to list. But I was thinking, if we could simulate language communities, maybe we could see whether parameters these theories propose produce the results they intend to? It's the next best thing! Currently has support for simple toy languages with ~200 words, some basic phonotactic constraints, and word borrowing. Watch a new world of languages unfold before your eyes...</p>
+                  <p>A very early prototype of a simulator intended to use community dynamics to model language usage and evolution. Language historians / historical linguists have lots of theories about how language particularly changes over time, but without a time machine our "observational" data is limited to what happened to be written down. That's limiting for like, a number of reasons that you probably don't need me to list.</p>
+                  <p>But I was thinking, if we could simulate language communities, maybe we could see whether parameters these theories propose produce the results they intend to? It's the next best thing! Currently has support for simple toy languages with ~200 words, some basic phonotactic constraints, and word borrowing. Watch a new world of languages unfold before your eyes...</p>
                 </div>
-                <img src="./assets/images/guess.webp" alt="Map with colored squares showing language evolution simulation" class="picture" loading="lazy" />
+                <a class="project-preview" href="./projects/langsim/" target="_blank" rel="noopener noreferrer" tabindex="-1">
+                  <img src="./assets/images/guess.webp" alt="Map with colored squares showing language evolution simulation" class="picture" width="900" height="661" loading="lazy" />
+                </a>
               </div>
             </section>
 
             <section class="entry">
+              <h3><a href="./projects/ai-aac/" target="_blank" rel="noopener noreferrer">AI-AAC</a></h3>
               <div class="tags">
                 <span class="tag">Python</span>
                 <span class="tag">Flask</span>
@@ -107,8 +164,8 @@
                 <span class="tag">Accessibility</span>
                 <span class="tag">Computational Linguistics</span>
               </div>
-              <h3><a href="./projects/ai-aac/" target="_blank" rel="noopener noreferrer">AI-AAC</a></h3>
-              <p>This one wasn't for fun as much as for jumping on a brilliant idea thought up by my friend Liz when we were at the <a href="https://www.seattledataai.org/event/hackathon24/" target="_blank" rel="noopener noreferrer">Humans and AI Hackathon 2025 in Bellevue</a>. Built with <a href="https://www.linkedin.com/in/liz-m-weber/" target="_blank" rel="noopener noreferrer">Elizabeth Weber</a> (bioengineer &amp; accessibility specialist) and <a href="https://www.linkedin.com/in/meetapandit/" target="_blank" rel="noopener noreferrer">Meeta Pandit</a> (data engineer). A Flask web app that helps generate contextual vocabulary and sentences for AAC (Augmentative and Alternative Communication) users. Uses LLMs for intelligent vocabulary generation, with optional image based context analysis, and a drag-and-drop sentence builder, with AI giving options so you can pick the nuanced meaning you meant to say. Combines my linguistics background with Liz's bioengineering and accessibility expertise and Meeta's data engineering skills for a truly interdisciplinary project!</p>
+              <p>This one wasn't for fun as much as for jumping on a brilliant idea thought up by my friend Liz when we were at the <a href="https://www.seattledataai.org/event/hackathon24/" target="_blank" rel="noopener noreferrer">Humans and AI Hackathon 2025 in Bellevue</a>. Built with <a href="https://www.linkedin.com/in/liz-m-weber/" target="_blank" rel="noopener noreferrer">Elizabeth Weber</a> (bioengineer &amp; accessibility specialist) and <a href="https://www.linkedin.com/in/meetapandit/" target="_blank" rel="noopener noreferrer">Meeta Pandit</a> (data engineer).</p>
+              <p>A Flask web app that helps generate contextual vocabulary and sentences for AAC (Augmentative and Alternative Communication) users. Uses LLMs for intelligent vocabulary generation, with optional image based context analysis, and a drag-and-drop sentence builder, with AI giving options so you can pick the nuanced meaning you meant to say. Combines my linguistics background with Liz's bioengineering and accessibility expertise and Meeta's data engineering skills for a truly interdisciplinary project!</p>
               <p>
                 Update: I competed in
                 <a href="https://www.linkedin.com/feed/update/urn:li:activity:7388058184185237504/" target="_blank" rel="noopener noreferrer">another hackathon</a>
@@ -121,41 +178,41 @@
             </section>
 
             <section class="entry">
+              <h3><a href="./projects/gravity-sim/dist/" target="_blank" rel="noopener noreferrer">Interactive n-body gravity simulation</a></h3>
               <div class="tags">
                 <span class="tag">JavaScript</span>
                 <span class="tag">Physics</span>
                 <span class="tag">WebGL</span>
               </div>
-              <h3><a href="./projects/gravity-sim/dist/" target="_blank" rel="noopener noreferrer">Interactive n-body gravity simulation</a></h3>
               <p>Built this Newtonian physics simulator as a short hackathon project! Features real-time physics, better controls, and some visual effects. A complete rewrite that's much more polished than my earlier attempt. No relativity or quantum mechanics yet, sorry!</p>
             </section>
 
             <section class="entry">
+              <h3>Sentiment analysis by etymological origin</h3>
               <div class="tags">
                 <span class="tag">Python</span>
                 <span class="tag">NLP</span>
                 <span class="tag">Data Analysis</span>
               </div>
-              <h3>Sentiment analysis by etymological origin</h3>
               <p>Ever wondered about the lasting impacts of 11th century English socioeconomic conditions on how people complain about superhero movies? I have! More soon, but here's a sneak peek:</p>
               <img src="./assets/images/sigbreakdown.webp" alt="Bar chart showing sentiment analysis by etymological origin" class="picture" width="1000" height="335" loading="lazy" />
             </section>
 
             <section class="entry">
+              <h3>Ever wished you could sit down with your friends and write a new episode of Seinfeld?</h3>
               <div class="tags">
                 <span class="tag">Game Design</span>
                 <span class="tag">TTRPG</span>
               </div>
-              <h3>Ever wished you could sit down with your friends and write a new episode of Seinfeld?</h3>
               <p>If you're Larry David that might be easy, but I tried to make it into a game, TTRPG style.</p>
             </section>
 
             <section class="entry">
+              <h3><a href="./projects/chesstest/" target="_blank" rel="noopener noreferrer">Funky Chess</a></h3>
               <div class="tags">
                 <span class="tag">JavaScript</span>
                 <span class="tag">Game Logic</span>
               </div>
-              <h3><a href="./projects/chesstest/" target="_blank" rel="noopener noreferrer">Funky Chess</a></h3>
               <p>Chess is all great and all, but the rules haven't changed much in hundreds of years. Boring. In Funky Chess, the rules change every game! In truth this app exists because I was tired of losing at Chess to memorized tactics. Make your opponent think up some new ones for a change!</p>
             </section>
 
@@ -175,13 +232,26 @@
               <div id="blog-tag-filters" class="blog-tag-filters" role="group" aria-label="Filter posts"></div>
             </section>
           </article>
-          <div id="blog-posts"></div>
+          <div id="blog-posts">
+            <!-- BEGIN GENERATED POSTS -->
+            <a class="entry post-link" href="./posts/cosplay-etymology/">
+              <div>
+                <time class="post-date" datetime="2024-01-26">January 26, 2024</time>
+                <h3>Trilingual Contact in Derivational Morphology: The Etymology of &quot;Cosplay&quot;</h3>
+                <p class="post-excerpt">&quot;No, 'cosplay' is not trivial or incidental. Only contact linguistics can explain it.&quot;</p>
+                <div class="tags"><span class="tag">linguistics</span><span class="tag">morphology</span><span class="tag">etymology</span><span class="tag">contact-linguistics</span><span class="tag">japanese</span><span class="tag">pop-culture</span><span class="tag">english</span><span class="tag">chinese</span></div>
+              </div>
+              <img class="post-preview" src="./assets/images/posts/cosplay-etymology/blend.svg" alt="" loading="lazy" />
+            </a>
+            <!-- END GENERATED POSTS -->
+          </div>
         </section>
 
-        <section id="cv" class="view panel" hidden>
+        <section id="cv" class="view panel">
           <article>
             <section class="page-title">
               <h2>Samuel Lederer</h2>
+              <button type="button" class="print-cv" hidden>Print CV</button>
               <p><a href="mailto:slederer@pm.me">slederer@pm.me</a> | Seattle, WA 98105</p>
             </section>
 
@@ -205,12 +275,12 @@
             <h2>Education</h2>
 
             <section class="entry">
-              <h3>B.A. in Linguistics | 2018-2023</h3>
+              <h3>B.A. in Linguistics <span class="cv-date">2018 – 2023</span></h3>
               <p><em>University of Massachusetts Amherst</em></p>
             </section>
 
             <section class="entry">
-              <h3>Linguistic Society of America Institute | 2023</h3>
+              <h3>Linguistic Society of America Institute <span class="cv-date">2023</span></h3>
               <p><em>Amherst, MA</em></p>
               <ul>
                 <li>Historical/Contact Creole Linguistics (Enoch Aboh)</li>
@@ -220,7 +290,7 @@
             </section>
 
             <section class="entry">
-              <h3>Post-baccalaureate | July 2025-Aug 2026</h3>
+              <h3>Post-baccalaureate <span class="cv-date">July 2025 – Aug 2026</span></h3>
               <p><em>University of Northern Iowa</em></p>
               <p>Coursework detailed at end of document</p>
             </section>
@@ -228,7 +298,7 @@
             <h2>Research Experience</h2>
 
             <section class="entry">
-              <h3><a href="./projects/langsim/" target="_blank" rel="noopener noreferrer">Cellular automata-based simulation of contact-induced language change</a> | Late 2024-Present</h3>
+              <h3><a href="./projects/langsim/" target="_blank" rel="noopener noreferrer">Cellular automata-based simulation of contact-induced language change</a> <span class="cv-date">Late 2024 – Present</span></h3>
               <p><em>Independent Research Project</em></p>
               <ul>
                 <li>Developed a cellular automata model of language diffusion and change modeled at the community level with interactive grammar, vocabulary and contact visualizations, which serves to test whether the predictions of theoretical parameters</li>
@@ -238,7 +308,7 @@
             </section>
 
             <section class="entry">
-              <h3>Research Assistant | 2020-2023</h3>
+              <h3>Research Assistant <span class="cv-date">2020 – 2023</span></h3>
               <p><em>Grammar and Processing Lab, UMass Amherst</em></p>
               <ul>
                 <li>Supported experimental and computational research on psycholinguistic theories of language production and the internal processes posited to be involved</li>
@@ -249,7 +319,7 @@
             </section>
 
             <section class="entry">
-              <h3>Research Assistant | Summer 2021</h3>
+              <h3>Research Assistant <span class="cv-date">Summer 2021</span></h3>
               <p><em>Center for the Study of African American Language, UMass Amherst</em></p>
               <ul>
                 <li>Assisted with speech data organization and entry for African American English varieties</li>
@@ -257,7 +327,7 @@
             </section>
 
             <section class="entry">
-              <h3>Etymology and Sentiment | 2025</h3>
+              <h3>Etymology and Sentiment <span class="cv-date">2025</span></h3>
               <p><em>Project for Blog</em></p>
               <ul>
                 <li>Tracked word occurrences in positive and negative reviews of movies, TV shows, and Amazon products</li>
@@ -268,12 +338,12 @@
             <h2>Service</h2>
 
             <section class="entry">
-              <h3>Teaching Assistant (UMass Amherst) | 2022, 2023</h3>
+              <h3>Teaching Assistant (UMass Amherst) <span class="cv-date">2022, 2023</span></h3>
               <p><em>LING 101: Introduction to Linguistics</em></p>
             </section>
 
             <section class="entry">
-              <h3>Guest Lecture (UMass Amherst) | 2022</h3>
+              <h3>Guest Lecture (UMass Amherst) <span class="cv-date">2022</span></h3>
               <p><em>LING 101: Introduction to Linguistics</em></p>
               <ul>
                 <li>Invited by instructor (Dr. Rajesh Bhatt) to deliver multiple lectures on Chinese dialectology and sociolinguistics to introductory undergrad audience</li>
@@ -281,7 +351,7 @@
             </section>
 
             <section class="entry">
-              <h3>Linguistics Department Librarian and Administrative Assistant | Aug 2021 – May 2023</h3>
+              <h3>Linguistics Department Librarian and Administrative Assistant <span class="cv-date">Aug 2021 – May 2023</span></h3>
               <p><em>UMass Amherst Linguistics Department</em></p>
               <ul>
                 <li>Cataloged and reorganized collection of over 5,000 books into a searchable library</li>
@@ -292,7 +362,7 @@
             <h2>Professional Experience</h2>
 
             <section class="entry">
-              <h3>Linguistic Data Annotation and Consultation | 2023-Present</h3>
+              <h3>Linguistic Data Annotation and Consultation <span class="cv-date">2023 – Present</span></h3>
               <p><em>Contract Work</em></p>
               <ul>
                 <li>Data annotation and data annotation pipeline design</li>
@@ -301,14 +371,14 @@
             </section>
 
             <section class="entry">
-              <h3>Instructor (Brightmont Academy, Seattle) | 2025-Present</h3>
+              <h3>Instructor (Brightmont Academy, Seattle) <span class="cv-date">2025 – Present</span></h3>
               <ul>
                 <li>Teaching and tutoring Pre-calculus, AP Physics 1 and 2, and AP Computer Science</li>
               </ul>
             </section>
 
             <section class="entry">
-              <h3>Chess Instructor (Orangutan Chess Academy, Seattle) | 2025-Present</h3>
+              <h3>Chess Instructor (Orangutan Chess Academy, Seattle) <span class="cv-date">2025 – Present</span></h3>
             </section>
 
             <h2>Coursework</h2>
@@ -342,48 +412,10 @@
         </section>
 
       </main>
-
-      <aside class="sidebar" aria-label="Sidebar">
-        <div class="nav-section panel">
-          <div class="nav-separator">NAVIGATION</div>
-
-          <nav class="button-frame" aria-label="Section navigation">
-            <a class="navbtn" href="#me" aria-current="page">ME</a>
-            <a class="navbtn" href="#projects">PROJECTS</a>
-            <a class="navbtn" href="#cv">CV</a>
-            <a class="navbtn" href="#blog">BLOG</a>
-          </nav>
-        </div>
-
-        <div class="tree-section panel">
-          <canvas class="tree-canvas"></canvas>
-        </div>
-
-        <div class="links-section panel">
-          <div class="links-separator">LINKS/CONTACT</div>
-
-          <nav class="links-frame" aria-label="External links">
-            <a href="https://github.com/pariothan" target="_blank" rel="noopener noreferrer" class="linkbtn">
-              GITHUB
-            </a>
-            <a href="https://www.linkedin.com/in/lederersamuel/" target="_blank" rel="noopener noreferrer" class="linkbtn">
-              LINKEDIN
-            </a>
-            <a href="mailto:slederer+website@pm.me" class="linkbtn">
-              EMAIL
-            </a>
-            <button class="linkbtn" id="personal-website-link">
-              WEBSITE
-            </button>
-          </nav>
-        </div>
-      </aside>
     </div>
 
-    <!-- Blog post manifest (generated by build.js) -->
-    <script src="./posts/manifest.js?v=9"></script>
     <!-- Main JavaScript -->
-    <script src="script.js?v=9"></script>
-    <script src="tree.js?v=9"></script>
+    <script src="script.js?v=a47a88f67b"></script>
+    <script src="tree.js?v=0c97cc8fde"></script>
   </body>
 </html>

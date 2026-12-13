@@ -10,16 +10,18 @@ Plain HTML, CSS and JavaScript, served by GitHub Pages straight from this repo.
 
 ## Writing a blog post
 
-1. Add `posts/src/my-post.md`, copying the block at the top of an existing post (title, date, tags, excerpt, terms).
-2. Wrapping a word in `{{double braces}}` gives it a hover definition, taken from `terms` at the top of the file.
-3. Run `npm install` (first time only) and then `npm run build`. That writes `posts/my-post/index.html` and updates the list on the BLOG page.
-4. Add the new post to `sitemap.xml`.
+1. Add `posts/src/my-post.md`. Copy the YAML header of an existing post. Use a title and a date in `YYYY-MM-DD` format. The filename becomes the URL unless you supply a `slug`.
+2. Add an excerpt and tags if you want them. For a preview, put the image in `assets/images/posts/my-post/` and add its filename as `preview` in the header.
+3. Define words under `terms`. Use `{{word}}` or `{{display text|word}}` in the post. Definitions work with hover, keyboard focus and taps.
+4. Run `npm install` once, then `npm run build`. This writes the post pages, the blog list in `index.html`, the post URLs in `sitemap.xml` and the manifest used by older mockups. Keep the generated block markers in both files.
+5. Use `npm run check` to validate posts and check for stale output without writing files.
 
 `npm start` serves the site at http://localhost:8080 for a look before pushing.
 
 ## Things that are easy to forget
 
-- The blog post pages get the name at the top and the side column from the template inside `build.js`, not from `index.html`. Change one, change the other, then rebuild.
-- The hello panel at the top of the home page and the description of Treditor are still empty. Comments in `index.html` mark where the text goes.
-- After changing `style.css`, `print.css`, `script.js` or `tree.js`, bump the `?v=` numbers in `index.html` and `ASSET_VERSION` in `build.js` (and rebuild), or returning visitors keep the old cached files.
+- Edit the sidebar in `index.html`. The builder copies it into each post and adjusts links. The article masthead has a separate template in `build.js`.
+- In the intro panel, abbreviations go in `<abbr>` and each one needs a matching entry in the key underneath (`<p class="key">`).
+- Run `npm run build` after changing `style.css`, `print.css`, `script.js` or `tree.js`. Their version strings are computed from the file contents.
+- The gravity simulator has its own build. Run `npm run build` in `projects/gravity-sim/` after changing its source. GitHub Pages serves the files in `dist/`.
 - `.nojekyll` has to stay, otherwise GitHub Pages turns the markdown files into extra broken copies of the posts.

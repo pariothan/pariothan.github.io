@@ -16,19 +16,55 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Quantico:ital,wght@0,400;0,700;1,400;1,700&family=Roboto:ital,wght@0,100..900;1,100..900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../../style.css?v=9" />
-    <link rel="stylesheet" href="../../print.css?v=9" media="print" />
+    <link rel="stylesheet" href="../../style.css?v=8f948780a4" />
+    <link rel="stylesheet" href="../../print.css?v=35875097bd" media="print" />
     
   </head>
   <body>
+    <a class="skip-link" href="#content">Skip to article</a>
     <div class="site">
       <header class="top">
         <a href="../../"><img src="../../assets/images/headshot.webp" alt="Samuel Lederer headshot" class="headshot" width="300" height="347" /></a>
         <div>
           <p class="site-name"><a href="../../"><span class="kanji" aria-hidden="true">颯</span>Samuel Lederer</a></p>
-          <p class="tagline">If you seek info on me this is a place</p>
+          <p class="tagline">If you seek info on me <span>this is a place</span></p>
         </div>
       </header>
+      <aside class="sidebar" aria-label="Sidebar">
+        <div class="nav-section panel">
+          <div class="nav-separator">NAVIGATION</div>
+
+          <nav class="button-frame" aria-label="Section navigation">
+            <a class="navbtn" href="../../">ME</a>
+            <a class="navbtn" href="../../#projects">PROJECTS</a>
+            <a class="navbtn" href="../../#cv">CV</a>
+            <a class="navbtn" href="../../#blog" aria-current="page">BLOG</a>
+          </nav>
+        </div>
+
+        <div class="tree-section panel">
+          <canvas class="tree-canvas" role="img" aria-label="A prosodic tree showing how words break down into feet, syllables, moras and tones"></canvas>
+        </div>
+
+        <div class="links-section panel">
+          <div class="links-separator">LINKS/CONTACT</div>
+
+          <nav class="links-frame" aria-label="External links">
+            <a href="https://github.com/pariothan" target="_blank" rel="noopener noreferrer" class="linkbtn">
+              GITHUB
+            </a>
+            <a href="https://www.linkedin.com/in/lederersamuel/" target="_blank" rel="noopener noreferrer" class="linkbtn">
+              LINKEDIN
+            </a>
+            <a href="mailto:slederer+website@pm.me" class="linkbtn">
+              EMAIL
+            </a>
+            <button type="button" class="linkbtn" id="personal-website-link" aria-live="polite">
+              WEBSITE
+            </button>
+          </nav>
+        </div>
+      </aside>
       <main id="content" class="page" tabindex="-1">
         <article class="post panel">
           <header class="post-header">
@@ -39,12 +75,12 @@
             <div class="tags"><span class="tag">linguistics</span><span class="tag">morphology</span><span class="tag">etymology</span><span class="tag">contact-linguistics</span><span class="tag">japanese</span><span class="tag">pop-culture</span><span class="tag">english</span><span class="tag">chinese</span></div>
           </header>
           <section class="post-body">
-            <p>Most English speakers know the word &quot;cosplay,&quot; and some use it every day. Many of them also know that the word has its origins in a Japanese-origin <span class="term" tabindex="0" data-def="A word made by blending parts of two other words, like &quot;brunch&quot; from &quot;breakfast&quot; and &quot;lunch.&quot;" aria-label="portmanteau — A word made by blending parts of two other words, like &quot;brunch&quot; from &quot;breakfast&quot; and &quot;lunch.&quot;">portmanteau</span> of &quot;costume&quot; and &quot;play.&quot; But a question this brings up and that may not be asked enough is: &quot;Why?&quot;</p>
-<p>Only <span class="term" tabindex="0" data-def="The study of how languages influence each other through prolonged contact, either between speakers of both or within multilingual speakers and communities." aria-label="contact linguistics — The study of how languages influence each other through prolonged contact, either between speakers of both or within multilingual speakers and communities.">contact linguistics</span>, the study of how languages directly and indirectly influence each other, can answer this!</p>
+            <p>Most English speakers know the word &quot;cosplay,&quot; and some use it every day. Many of them also know that the word has its origins in a Japanese-origin <button type="button" class="term" data-def="A word made by blending parts of two other words, like &quot;brunch&quot; from &quot;breakfast&quot; and &quot;lunch.&quot;" aria-label="portmanteau — A word made by blending parts of two other words, like &quot;brunch&quot; from &quot;breakfast&quot; and &quot;lunch.&quot;">portmanteau</button> of &quot;costume&quot; and &quot;play.&quot; But a question this brings up and that may not be asked enough is: &quot;Why?&quot;</p>
+<p>Only <button type="button" class="term" data-def="The study of how languages influence each other through prolonged contact, either between speakers of both or within multilingual speakers and communities." aria-label="contact linguistics — The study of how languages influence each other through prolonged contact, either between speakers of both or within multilingual speakers and communities.">contact linguistics</button>, the study of how languages directly and indirectly influence each other, can answer this!</p>
 <p>While the act of cosplaying could be summarized as costume play, English words are not  formed in this way! Portmanteaus are typically reserved for wordplay (where even there they work quite differently). And regular compounds like &quot;science degree&quot; don&#39;t form words like &quot;scideg.&quot; </p>
 <p>No, &#39;cosplay&#39; is not trivial or incidental.</p>
 <h2>Some background on Chinese compounding</h2>
-<p>To answer this question, we need to look at Chinese <span class="term" tabindex="0" data-def="Forming a new word by combining two or more existing words or roots." aria-label="compounding — Forming a new word by combining two or more existing words or roots.">compounding</span> <span class="term" tabindex="0" data-def="The set of processes by which languages form new words, typically by combining roots and affixes." aria-label="derivational morphology — The set of processes by which languages form new words, typically by combining roots and affixes.">derivational morphology</span>. Derivational Morphology is the process by which languages form new words. Here&#39;s some basic facts about Chinese words we&#39;ll need:</p>
+<p>To answer this question, we need to look at Chinese <button type="button" class="term" data-def="Forming a new word by combining two or more existing words or roots." aria-label="compounding — Forming a new word by combining two or more existing words or roots.">compounding</button> <button type="button" class="term" data-def="The set of processes by which languages form new words, typically by combining roots and affixes." aria-label="derivational morphology — The set of processes by which languages form new words, typically by combining roots and affixes.">derivational morphology</button>. Derivational Morphology is the process by which languages form new words. Here&#39;s some basic facts about Chinese words we&#39;ll need:</p>
 <ol>
 <li>Chinese words are one or two syllables, and not more.<ul>
 <li>In Old Chinese, they were always one. In modern Chinese, they can be two. Some loaned nouns get to three or more, but it&#39;s very uncommon.</li>
@@ -54,34 +90,34 @@
 <li>This can come from either the native word being assigned to the Chinese character, or the Chinese phonological form being loaned. (But it will still change over time to be different from how it was in the Chinese variety of origin!)</li>
 </ul>
 </li>
-<li>Chinese syllables are typically two <span class="term" tabindex="0" data-def="A theoretical timing unit of speech. Syllables are either short (one mora) or long (two or more mora)." aria-label="mora — A theoretical timing unit of speech. Syllables are either short (one mora) or long (two or more mora).">mora</span>.<ul>
-<li>A <span class="term" tabindex="0" data-def="A theoretical timing unit of speech. Syllables are either short (one mora) or long (two or more mora)." aria-label="mora — A theoretical timing unit of speech. Syllables are either short (one mora) or long (two or more mora).">mora</span> is a theoretical timing unit of speech. Syllables are nearly always said to be either short (at one mora), or long (at least two mora). </li>
+<li>Chinese syllables are typically two <button type="button" class="term" data-def="A theoretical timing unit of speech. Syllables are either short (one mora) or long (two or more mora)." aria-label="mora — A theoretical timing unit of speech. Syllables are either short (one mora) or long (two or more mora).">mora</button>.<ul>
+<li>A <button type="button" class="term" data-def="A theoretical timing unit of speech. Syllables are either short (one mora) or long (two or more mora)." aria-label="mora — A theoretical timing unit of speech. Syllables are either short (one mora) or long (two or more mora).">mora</button> is a theoretical timing unit of speech. Syllables are nearly always said to be either short (at one mora), or long (at least two mora). </li>
 <li>Typically, when people observe that some languages seem to be &quot;faster&quot; than others, this is because those languages are made up of mostly short syllables, like Spanish or Japanese. <ul>
 <li>English has a heavily mixed syllable set of short and long syllables.</li>
 </ul>
 </li>
 <li>An easy way to understand mora would be checking how long it takes to say &quot;dad&quot; and &quot;daddy.&quot; While most people assume that &quot;daddy&quot; would take longer to say, as it has two syllables, &quot;dad&quot; takes longer to say, because it has one additional mora. Things with more mora take more time to say!</li>
 <li>(Mora are represented with the Greek letter μ.)
-<img src="../../assets/images/posts/cosplay-etymology/mora-daddy-dad.png" alt="Mora diagram comparing &#39;daddy&#39; (2 mora) and &#39;dad&#39; (3 mora)"></li>
+<img src="../../assets/images/posts/cosplay-etymology/mora-daddy-dad.png" width="494" height="290" loading="lazy" decoding="async" alt="Mora diagram comparing &#39;daddy&#39; (2 mora) and &#39;dad&#39; (3 mora)"></li>
 </ul>
 </li>
 <li>Chinese words are typically formed by compounding one syllable from two other words together. The compounding process can happen multiple times to form a word, meaning that a single word can be composed of more than two underlying words. But only two syllables can be represented in the end, since Chinese words can&#39;t be composed of more than two syllables.</li>
 </ol>
 <p>Here&#39;s a fun example of how &quot;Chinese style&quot; as a single word can be derived despite the surface form only having two syllables: one meaning &quot;country&quot; and one meaning &quot;wind&quot;:</p>
-<p><img src="../../assets/images/posts/cosplay-etymology/derivation-china-style.png" alt="Derivation of China, style, and Chinese style from Chinese characters"></p>
+<p><img src="../../assets/images/posts/cosplay-etymology/derivation-china-style.png" width="936" height="1254" loading="lazy" decoding="async" alt="Derivation of China, style, and Chinese style from Chinese characters"></p>
 <h2>How Japanese borrows the pattern</h2>
 <p>This lays the foundation of our journey to understanding &#39;cosplay.&#39; But we don&#39;t just need to know Chinese derivational compounding. We also need to know how the process has been used in other languages: In this case, Japanese.</p>
-<p>Ever since Japan entered the written <span class="term" tabindex="0" data-def="The historical cultural sphere of countries whose writing systems and vocabulary were heavily shaped by Classical Chinese." aria-label="Sinosphere — The historical cultural sphere of countries whose writing systems and vocabulary were heavily shaped by Classical Chinese.">Sinosphere</span> in the 7th century, new Japanese words have been formed according to Chinese derivational compounding rules. So, do we take one syllable from each root word? Well, not quite. Japanese syllables, unlike Chinese syllables, are nearly always one mora. Chinese words loaned into Japanese typically get restructured, with each long syllable becoming two short syllables. </p>
+<p>Ever since Japan entered the written <button type="button" class="term" data-def="The historical cultural sphere of countries whose writing systems and vocabulary were heavily shaped by Classical Chinese." aria-label="Sinosphere — The historical cultural sphere of countries whose writing systems and vocabulary were heavily shaped by Classical Chinese.">Sinosphere</button> in the 7th century, new Japanese words have been formed according to Chinese derivational compounding rules. So, do we take one syllable from each root word? Well, not quite. Japanese syllables, unlike Chinese syllables, are nearly always one mora. Chinese words loaned into Japanese typically get restructured, with each long syllable becoming two short syllables. </p>
 <p>A Chinese two-syllable word, &#39;ji.rou&#39; (4 mora, 2 syllables), meaning chicken meat, gets remodeled in Japanese as &#39;to.ri.ni.ku&#39; (4 mora, 4 syllables).</p>
 <p>But why does any of this matter for &#39;cosplay&#39;? Well, cosplay is a <em>Japanese</em> word. And it was formed according to how Japanese typically forms words — the Chinese compounding derivational process. Words are typically formed by taking two mora, rather than one syllable, from each root.</p>
 <p>Shown below, we can see how the words &#39;costume&#39; and &#39;play&#39; got remodeled to fit into Japanese phonology in the first place. The English roots for these words happen to only be made up of two-mora syllables, just like most Chinese words. The Japanese adaptations of the words end up a little longer, because vowels need to be inserted to make them pronounceable.</p>
-<p><img src="../../assets/images/posts/cosplay-etymology/derivation-costume.png" alt="Derivation showing costume in English vs. Japanese, 5 mora each"></p>
-<p><img src="../../assets/images/posts/cosplay-etymology/derivation-play.png" alt="Derivation showing play in English vs. Japanese, 2 mora to 3 mora"></p>
+<p><img src="../../assets/images/posts/cosplay-etymology/derivation-costume.png" width="2048" height="1583" loading="lazy" decoding="async" alt="Derivation showing costume in English vs. Japanese, 5 mora each"></p>
+<p><img src="../../assets/images/posts/cosplay-etymology/derivation-play.png" width="2048" height="1583" loading="lazy" decoding="async" alt="Derivation showing play in English vs. Japanese, 2 mora to 3 mora"></p>
 <p>So we get /ko.su.tuu.mu/ and /pu.rei/ in the end. While a mora has been added to each word from the insertion of a new vowel, there&#39;s nothing stopping us from applying the usual pattern (loaned from Chinese) of derivational compounding and chopping two mora off of each word to make a new one!</p>
 <h2>Putting it together: deriving &quot;cosplay&quot;</h2>
 <p>Taking the first two mora of /ko.su.tuu.mu/ (costume) — /ko.su/ — and the first two mora of /pu.rei/ (play) — /pu.re/ — and compounding them:</p>
-<p><img src="../../assets/images/posts/cosplay-etymology/derivation-cosplay.png" alt="Derivation of cosplay from cos and play, 4 mora, 4 syllables"></p>
-<p>By usual Japanese practice, the new word is written with either <span class="term" tabindex="0" data-def="One of the two Japanese syllabaries, conventionally used for non-Chinese foreign loanwords and onomatopoeia." aria-label="katakana — One of the two Japanese syllabaries, conventionally used for non-Chinese foreign loanwords and onomatopoeia.">katakana</span>, a special set of glyphs showing that it is of foreign (and non-Chinese) origin, or with the orthography of the root language. As /ko.su/ represents &lt;cos&gt;, and /pu.re/ represents &lt;play&gt;, we can write /ko.su.pu.re/ as &lt;cosplay&gt;.</p>
+<p><img src="../../assets/images/posts/cosplay-etymology/derivation-cosplay.png" width="936" height="1254" loading="lazy" decoding="async" alt="Derivation of cosplay from cos and play, 4 mora, 4 syllables"></p>
+<p>By usual Japanese practice, the new word is written with either <button type="button" class="term" data-def="One of the two Japanese syllabaries, conventionally used for non-Chinese foreign loanwords and onomatopoeia." aria-label="katakana — One of the two Japanese syllabaries, conventionally used for non-Chinese foreign loanwords and onomatopoeia.">katakana</button>, a special set of glyphs showing that it is of foreign (and non-Chinese) origin, or with the orthography of the root language. As /ko.su/ represents &lt;cos&gt;, and /pu.re/ represents &lt;play&gt;, we can write /ko.su.pu.re/ as &lt;cosplay&gt;.</p>
 <h2>The English back-loan</h2>
 <p>English speakers then picked up this new word, &#39;cosplay,&#39; and back-loaned it for themselves. &#39;Cosplay,&#39; a word formed from English roots, can only have its etymological origins understood through a trilingual indirect loaning chain of derivational morphology processes!</p>
 <p>At least, that&#39;s how the written word &quot;cosplay&quot; came to be. Although in Japan it represented the pronunciation /kosupure/, when English speakers first read &quot;cosplay,&quot; it looked like a new word whose pronunciation had to be guessed from its spelling.</p>
@@ -96,32 +132,9 @@
           </nav>
         </article>
       </main>
-      <aside class="sidebar" aria-label="Sidebar">
-        <div class="nav-section panel">
-          <div class="nav-separator">NAVIGATION</div>
-          <nav class="button-frame" aria-label="Section navigation">
-            <a class="navbtn" href="../../">ME</a>
-            <a class="navbtn" href="../../#projects">PROJECTS</a>
-            <a class="navbtn" href="../../#cv">CV</a>
-            <a class="navbtn" href="../../#blog" aria-current="page">BLOG</a>
-          </nav>
-        </div>
-        <div class="tree-section panel">
-          <canvas class="tree-canvas"></canvas>
-        </div>
-        <div class="links-section panel">
-          <div class="links-separator">LINKS/CONTACT</div>
-          <nav class="links-frame" aria-label="External links">
-            <a href="https://github.com/pariothan" target="_blank" rel="noopener noreferrer" class="linkbtn">GITHUB</a>
-            <a href="https://www.linkedin.com/in/lederersamuel/" target="_blank" rel="noopener noreferrer" class="linkbtn">LINKEDIN</a>
-            <a href="mailto:slederer+website@pm.me" class="linkbtn">EMAIL</a>
-            <button class="linkbtn" id="personal-website-link">WEBSITE</button>
-          </nav>
-        </div>
-      </aside>
     </div>
-    <script src="../../script.js?v=9"></script>
-    <script src="../../tree.js?v=9"></script>
+    <script src="../../script.js?v=a47a88f67b"></script>
+    <script src="../../tree.js?v=0c97cc8fde"></script>
     
   </body>
 </html>

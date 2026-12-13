@@ -1,6 +1,7 @@
 {
   "scripts": {
     "build": "node build.js",
+    "check": "node build.js --check",
     "start": "http-server . -p 8080 -c-1"
   },
   "dependencies": {

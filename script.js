@@ -1,128 +1,109 @@
-// --- Page switching ---
-// The "pages" are sections of index.html, and the nav buttons choose which ones show.
-// ME is the home page: the hello, the projects and the blog list, one under the other.
-// PROJECTS, CV and BLOG each show their own section alone.
-const VALID_VIEWS = new Set(['me', 'projects', 'cv', 'blog']);
-const HOME_SECTIONS = ['me', 'projects', 'blog'];
+// The homepage combines the introduction, projects and blog. The other views
+// show a single section. With JavaScript off, the anchors still work.
 const content = document.getElementById('content');
+const sections = Array.from(document.querySelectorAll('.view'));
+const links = document.querySelectorAll('.button-frame .navbtn');
+const homeTitle = document.title;
 
-// --- Blog ---
-// window.__blogPosts__ comes from posts/manifest.js, which build.js writes.
-const blogPosts = window.__blogPosts__ || [];
-let activeBlogTag = null;
+function render() {
+  const hash = location.hash.slice(1);
+  if (!sections.length) return;
+  const view = sections.some(section => section.id === hash) ? hash : 'me';
+  if (document.body.dataset.view === view) return;
 
-function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+  for (const section of sections) {
+    section.hidden = view === 'me' ? section.id === 'cv' : section.id !== view;
+  }
+  document.body.dataset.view = view;
+  document.title = view === 'me' ? homeTitle
+    : (view === 'cv' ? 'CV' : view === 'blog' ? 'Blog' : 'Projects') + ' — Samuel Lederer';
+  for (const link of links) {
+    if (link.hash === '#' + view) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  window.rebuildTree?.();
 }
 
-function renderBlogPosts() {
-  const postsEl = document.getElementById('blog-posts');
-  const filtersEl = document.getElementById('blog-tag-filters');
-  if (!postsEl || !filtersEl) return;
+document.querySelector('.skip-link')?.addEventListener('click', event => {
+  event.preventDefault();
+  content.focus();
+  content.scrollIntoView();
+});
 
-  // Tag filter buttons (only worth showing when there's more than one tag)
-  const allTags = [...new Set(blogPosts.flatMap(p => p.tags))].sort();
-  filtersEl.innerHTML = '';
-  if (allTags.length > 1) {
-    const makeBtn = (label, tag) => {
-      const btn = document.createElement('button');
-      btn.className = 'blog-tag-btn' + (tag === activeBlogTag ? ' active' : '');
-      btn.textContent = label;
-      btn.setAttribute('aria-pressed', tag === activeBlogTag);
-      btn.addEventListener('click', () => { activeBlogTag = tag; renderBlogPosts(); });
-      return btn;
-    };
-    filtersEl.appendChild(makeBtn('ALL', null));
-    allTags.forEach(tag => filtersEl.appendChild(makeBtn(tag, tag)));
-  }
-
-  const filtered = activeBlogTag ? blogPosts.filter(p => p.tags.includes(activeBlogTag)) : blogPosts;
-
-  if (filtered.length === 0) {
-    postsEl.innerHTML = `<p class="blog-status">${blogPosts.length === 0 ? 'No posts yet — check back soon.' : 'No posts with that tag.'}</p>`;
-    return;
-  }
-
-  postsEl.innerHTML = filtered.map(post => {
-    const date = new Date(post.date + 'T12:00:00').toLocaleDateString('en-US', {
-      year: 'numeric', month: 'long', day: 'numeric',
+if (sections.length) {
+  render();
+  for (const link of links) {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      if (link.hash !== location.hash) history.pushState(null, '', link.href);
+      render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      content.focus({ preventScroll: true });
     });
-    const tagsHtml = post.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('');
-
-    return `
-      <a class="entry post-link" href="./posts/${post.slug}/">
-        <div class="post-card-meta">
-          <time class="post-date" datetime="${post.date}">${date}</time>
-        </div>
-        <h3>${escapeHtml(post.title)}</h3>
-        ${tagsHtml ? `<div class="tags">${tagsHtml}</div>` : ''}
-        ${post.excerpt ? `<p class="post-excerpt">${escapeHtml(post.excerpt)}</p>` : ''}
-      </a>`;
-  }).join('');
+  }
+  window.addEventListener('popstate', render);
+  window.addEventListener('hashchange', render);
 }
 
-function render(view) {
-  if (!VALID_VIEWS.has(view)) view = 'me';
-  if (!document.getElementById(view)) return; // blog post pages have no views to switch
-  const showing = view === 'me' ? HOME_SECTIONS : [view];
-  document.querySelectorAll('.view').forEach(s => { s.hidden = !showing.includes(s.id); });
-  document.body.dataset.view = view; // style.css uses this to show the tree on phones only on the home page
-  document.querySelectorAll('.navbtn').forEach(link => {
-    if (link.getAttribute('href') === '#' + view) {
-      link.setAttribute('aria-current', 'page');
-    } else {
-      link.removeAttribute('aria-current');
+// The build writes the post list. Only offer filters when they narrow the list.
+const filters = document.getElementById('blog-tag-filters');
+if (filters) {
+  const posts = Array.from(document.querySelectorAll('.post-link'), link => ({
+    link, tags: Array.from(link.querySelectorAll('.tag'), tag => tag.textContent),
+  }));
+  const tags = new Set(posts.flatMap(post => post.tags));
+  const choices = [...tags].filter(tag => posts.some(post => !post.tags.includes(tag))).sort();
+  if (choices.length) {
+    for (const tag of [null, ...choices]) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'blog-tag-btn';
+      button.textContent = tag ?? 'All';
+      button.setAttribute('aria-pressed', tag === null);
+      button.addEventListener('click', () => {
+        for (const item of filters.children) item.setAttribute('aria-pressed', item === button);
+        for (const post of posts) post.link.hidden = tag !== null && !post.tags.includes(tag);
+      });
+      filters.append(button);
     }
-  });
-  if (showing.includes('blog')) renderBlogPosts();
+  }
 }
 
-document.querySelectorAll('.navbtn').forEach(link => {
-  const href = link.getAttribute('href');
-  if (!href || !href.startsWith('#')) return;
-  link.addEventListener('click', e => {
-    e.preventDefault();
-    history.pushState(null, '', link.href);
-    render(href.replace('#', ''));
-    // Start the new page from the top, not wherever the last one was scrolled to
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    content.focus({ preventScroll: true });
-    if (window.rebuildTree) window.rebuildTree();
-  });
-});
+const printButton = document.querySelector('.print-cv');
+if (printButton) {
+  printButton.hidden = false;
+  printButton.addEventListener('click', () => window.print());
+}
 
-window.addEventListener('popstate', () => {
-  render(location.hash.replace('#', ''));
-  if (window.rebuildTree) window.rebuildTree();
+const website = document.getElementById('personal-website-link');
+let resetLink;
+website?.addEventListener('click', () => {
+  clearTimeout(resetLink);
+  website.textContent = "You're already there!";
+  resetLink = setTimeout(() => { website.textContent = 'WEBSITE'; }, 2400);
 });
-
-document.getElementById('personal-website-link')?.addEventListener('click', () => {
-  alert("You're already there!");
-});
-
-render(location.hash.replace('#', ''));
 
 // --- Glossary term tooltips ---
 // One shared popover appended to <body>, positioned in JS and clamped to
 // the viewport so it can't be clipped by the layout's overflow:hidden
 // panels or hidden behind other cards' stacking contexts.
 (function () {
+  if (!document.querySelector('.term')) return;
   const popover = document.createElement('div');
   popover.className = 'term-popover';
   popover.setAttribute('role', 'tooltip');
   document.body.appendChild(popover);
 
   let activeTerm = null;
+  let pinned = false;
 
   function positionPopover(term) {
     const margin = 8;
     const termRect = term.getBoundingClientRect();
     const popRect = popover.getBoundingClientRect();
 
+    if (termRect.bottom < 0 || termRect.top > innerHeight) { hidePopover(); return; }
     let left = termRect.left + termRect.width / 2 - popRect.width / 2;
     left = Math.max(margin, Math.min(left, window.innerWidth - popRect.width - margin));
 
@@ -130,7 +111,7 @@ render(location.hash.replace('#', ''));
     if (top < margin) top = termRect.bottom + margin;
 
     popover.style.left = `${left}px`;
-    popover.style.top = `${top}px`;
+    popover.style.top = `${Math.max(margin, Math.min(top, innerHeight - popRect.height - margin))}px`;
   }
 
   function showPopover(term) {
@@ -138,6 +119,7 @@ render(location.hash.replace('#', ''));
     if (!def) return;
     if (activeTerm && activeTerm !== term) activeTerm.classList.remove('is-active');
     popover.textContent = def;
+    if (activeTerm !== term) pinned = false;
     activeTerm = term;
     term.classList.add('is-active');
     popover.classList.add('is-visible');
@@ -146,6 +128,7 @@ render(location.hash.replace('#', ''));
 
   function hidePopover() {
     if (activeTerm) activeTerm.classList.remove('is-active');
+    pinned = false;
     activeTerm = null;
     popover.classList.remove('is-visible');
   }
@@ -157,7 +140,7 @@ render(location.hash.replace('#', ''));
 
   document.addEventListener('mouseout', (e) => {
     const term = e.target.closest('.term');
-    if (term && !term.contains(e.relatedTarget)) hidePopover();
+    if (!pinned && term && term !== document.activeElement && !term.contains(e.relatedTarget)) hidePopover();
   });
 
   document.addEventListener('focusin', (e) => {
@@ -172,9 +155,13 @@ render(location.hash.replace('#', ''));
   document.addEventListener('click', (e) => {
     const term = e.target.closest('.term');
     if (!term) { hidePopover(); return; }
-    e.stopPropagation();
-    if (activeTerm === term) hidePopover();
-    else showPopover(term);
+    if (activeTerm === term && pinned) { hidePopover(); return; }
+    showPopover(term);
+    pinned = true;
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') hidePopover();
   });
 
   window.addEventListener('scroll', () => {

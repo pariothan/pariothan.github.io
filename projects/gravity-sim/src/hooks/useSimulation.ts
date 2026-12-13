@@ -68,8 +68,6 @@ export function useSimulation() {
     const centerZ = 0;
     const margin = 30; // for 2D mode
     
-    console.log('Generating particles in', is3D ? '3D' : '2D', 'mode');
-    
     for (let i = 0; i < count; i++) {
       const mass = Math.random() * (DEFAULT_SETTINGS.maxMass - DEFAULT_SETTINGS.minMass) + DEFAULT_SETTINGS.minMass;
       
@@ -85,10 +83,7 @@ export function useSimulation() {
           y: centerY + randomY,
           z: centerZ + randomZ
         };
-        
-        if (i < 3) {
-          console.log(`Particle ${i} 3D position:`, position);
-        }
+
       } else {
         // 2D distribution
         position = {
@@ -483,9 +478,10 @@ export function useSimulation() {
   }, [initializeSimulation]);
 
   useEffect(() => {
+    if (simulationState.settings.isPaused) return;
     startAnimation();
     return stopAnimation;
-  }, [startAnimation, stopAnimation]);
+  }, [simulationState.settings.isPaused, startAnimation, stopAnimation]);
 
   return {
     simulationState,

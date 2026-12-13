@@ -4,7 +4,7 @@ import type { MassEllipsoid } from '../utils/massAnalysis';
 export class Renderer {
   private ctx: CanvasRenderingContext2D;
   private camera: Camera;
-  private colorCache: Map<number, string> = new Map();
+  private colorCache = new WeakMap<Particle, string>();
   private useHighQuality: boolean = false; // Always use fast mode
 
   constructor(ctx: CanvasRenderingContext2D, camera: Camera) {
@@ -66,8 +66,8 @@ export class Renderer {
 
   generateParticleColor(particle: Particle): string {
     // Cache colors to avoid recalculating every frame
-    if (this.colorCache.has(particle.id)) {
-      return this.colorCache.get(particle.id)!;
+    if (this.colorCache.has(particle)) {
+      return this.colorCache.get(particle)!;
     }
     
     const hue = (particle.id * 137.508) % 360;
@@ -75,7 +75,7 @@ export class Renderer {
     const lightness = Math.min(75, 60 + (particle.mass / 25) * 15); // Brighter
     const color = `hsl(${hue}, ${saturation}%, ${lightness}%)`;
 
-    this.colorCache.set(particle.id, color);
+    this.colorCache.set(particle, color);
     return color;
   }
 
