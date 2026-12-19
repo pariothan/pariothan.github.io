@@ -22,7 +22,7 @@ While the act of cosplaying could be summarized as costume play, English words a
 
 No, 'cosplay' is not trivial or incidental.
 
-## Some background on Chinese compounding
+## On Chinese compounding
 
 To answer this question, we need to look at Chinese {{compounding}} {{derivational morphology}}. Derivational Morphology is the process by which languages form new words. Here's some basic facts about Chinese words we'll need:
 
